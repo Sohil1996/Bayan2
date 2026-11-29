@@ -4953,6 +4953,10 @@ html[data-bayan="light"] .smv-rm:hover{color:#B3261E}
  .smv-s h3{font-size:21px}
  .smv-s p{font-size:15.5px}
 }
+
+/* b_sumview: no dock while reading a summary */
+html body.sm-sub .dock,html body.sm-sub #dock{opacity:0!important;transform:translate(-50%,24px)!important;pointer-events:none!important;visibility:hidden!important;transition:opacity .25s,transform .25s,visibility 0s .25s!important}
+body.sm-sub .smv .sp-page{padding-bottom:72px!important}
 </style>
 <script>
 /* v183: Arabic book conversations (Arabic mode answers in Arabic) */
