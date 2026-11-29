@@ -4957,6 +4957,39 @@ html[data-bayan="light"] .smv-rm:hover{color:#B3261E}
 /* b_sumview: no dock while reading a summary */
 html body.sm-sub .dock,html body.sm-sub #dock{opacity:0!important;transform:translate(-50%,24px)!important;pointer-events:none!important;visibility:hidden!important;transition:opacity .25s,transform .25s,visibility 0s .25s!important}
 body.sm-sub .smv .sp-page{padding-bottom:72px!important}
+
+/* b_sumview: clearer action hierarchy */
+.smv-act{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:24px;width:min(280px,100%)}
+.smv-act .smv-pri,.smv-act .smv-sec{white-space:nowrap;justify-content:center;height:46px;padding:0 18px!important;border-radius:14px;font:600 14.5px var(--sans)}
+.smv-act .smv-pri{background:linear-gradient(135deg,#F2D59E,#E3B566);color:#121520;border:0;box-shadow:0 10px 24px rgba(235,193,122,.22)}
+.smv-act .smv-pri:hover{filter:brightness(1.05)}
+.smv-act .smv-sec{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:#fff}
+.smv-act .smv-sec svg{color:#EFC983}
+.smv-act .smv-sec:hover{border-color:rgba(239,201,131,.7);background:rgba(235,193,122,.1)}
+.smv-act .smv-rm{align-self:flex-start;height:auto;margin-top:8px;padding:12px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0;width:100%;justify-content:flex-start;font:500 13.5px var(--sans)!important;color:rgba(255,255,255,.66)}
+.smv-act .smv-rm:hover{color:#F4A39A}
+.smv-act .smv-rm span{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .2s}
+.smv-act .smv-rm:hover span{text-decoration-color:currentColor}
+.smv-meta{display:inline-flex;align-items:center;gap:8px;margin-top:14px}
+html[data-bayan="light"] .smv-act .smv-pri{background:#1E294B;color:#fff;box-shadow:0 10px 24px rgba(30,41,75,.22)}
+html[data-bayan="light"] .smv-act .smv-sec{background:#fff;border-color:rgba(30,41,75,.35);color:#1E294B}
+html[data-bayan="light"] .smv-act .smv-sec svg{color:#1E294B}
+html[data-bayan="light"] .smv-act .smv-sec:hover{border-color:#1E294B;background:#F3F4F8}
+html[data-bayan="light"] .smv-act .smv-rm{color:#4A4F5E;border-top-color:rgba(18,21,32,.12)}
+html[data-bayan="light"] .smv-act .smv-rm:hover{color:#B3261E}
+html[data-bayan="light"] .smv-meta{color:#6B5118}
+html[data-bayan="light"] .smv .smv-lh .cv-lk{color:#2A2E3B!important}
+html[data-bayan="light"] .smv .smv-lh h2{color:#121520!important}
+html[data-bayan="light"] .smv .smv-lh .cv-ls{color:#3A3F4E!important}
+html[data-bayan="light"] .smv-act button:focus-visible,html[data-bayan="light"] #smHB:focus-visible{outline:2px solid #1E294B;outline-offset:2px}
+html[data-bayan="light"] .smv-s p,html[data-bayan="light"] .smv-s li{color:#2A2E3B}
+html[data-bayan="light"] body .smv .smv-lh{padding:24px 24px 18px!important;margin-inline-start:-24px;border-radius:22px;border:1px solid rgba(18,21,32,.08);background:rgba(251,251,253,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 14px 36px rgba(26,32,56,.1)}
+@media (max-width:760px){html[data-bayan="light"] body .smv .smv-lh{margin:0 12px!important;padding:18px 16px 14px!important}}
+@media (max-width:760px){
+ .smv-act{flex-direction:row;flex-wrap:wrap;width:100%}
+ .smv-act .smv-pri,.smv-act .smv-sec{flex:1 1 140px;height:44px}
+ .smv-act .smv-rm{flex:1 1 100%;margin-top:4px;padding-top:10px}
+}
 </style>
 <script>
 /* v183: Arabic book conversations (Arabic mode answers in Arabic) */
@@ -6801,7 +6834,7 @@ var AD={"Optional — or pick two characters from the same book":"اختياري
 AD['Show all']='عرض الكل';AD['Show less']='عرض أقل';AD['Duo conversation']=AD['Duo conversation']||'محادثة ثنائية';
 (function(){var X={"View all":"عرض الكل","My Library":"مكتبتي","Your Personal Library":"مكتبتك الشخصية","All your saved books, conversations, and character encounters in one place.":"كل كتبك ومحادثاتك ولقاءاتك مع الشخصيات في مكان واحد.","Every conversation you\u2019ve had with Bayan, newest first.":"كل محادثاتك مع بيان، الأحدث أولًا.","Your conversations with the characters of your books.":"حواراتك مع شخصيات كتبك.","Summaries you added from your chats, ready to read or listen to.":"الملخصات التي أضفتها من محادثاتك، جاهزة للقراءة أو الاستماع.","Books you saved to your favorites.":"الكتب التي حفظتها في مفضلتك.","Favorite Books":"الكتب المفضلة","Character Encounters":"لقاءات الشخصيات","conversation":"محادثة","conversations":"محادثات","encounter":"لقاء","encounters":"لقاءات","summary":"ملخص","summaries":"ملخصات","book":"كتاب","books":"كتب","Search conversations\u2026":"ابحث في المحادثات…","Search encounters\u2026":"ابحث في اللقاءات…","Search summaries\u2026":"ابحث في الملخصات…","Search books\u2026":"ابحث في الكتب…","Pages":"الصفحات","Showing ":"عرض "," of ":" من ","Previous page":"الصفحة السابقة","Next page":"الصفحة التالية","Previous":"السابق","Next":"التالي","Page ":"الصفحة "};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
 (function(){var X={"No summary yet. Ask Bayan to summarize this book, then tap “Add to my library”.": "لا يوجد ملخص بعد. اطلب من بيان تلخيص هذا الكتاب، ثم اضغط «أضف إلى مكتبتي».", "Book summarized": "تم تلخيص الكتاب", "Summary added to your library": "أُضيف الملخص إلى مكتبتك", "Summary removed from your library": "أُزيل الملخص من مكتبتك"};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
-(function(){var X={"Book Summary": "ملخص الكتاب", "Listen": "استمع", "Ask Bayan about this book": "اسأل بيان عن هذا الكتاب", "Remove from my library": "إزالة من مكتبتي", "Read summary": "اقرأ الملخص"};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
+(function(){var X={"Book Summary": "ملخص الكتاب", "Listen": "استمع", "Ask Bayan about this book": "اسأل بيان عن هذا الكتاب", "Ask Bayan": "اسأل بيان", "Remove from my library": "إزالة من مكتبتي", "Read summary": "اقرأ الملخص"};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
 function trA(s){if(Object.prototype.hasOwnProperty.call(AD,s))return AD[s];var m;
   var t=function(x){var r=trA(x);return r===null?x:r};
   if(m=/^Character from (.+)$/.exec(s))return 'شخصية من '+t(m[1]);
@@ -7402,7 +7435,7 @@ function smRender(){var k=smK,b=CAT[k];if(!b)return;var txt=(window.bayanSummary
  $('smB').innerHTML=h;$('smB').scrollTop=0;
  $('smK').textContent=trx('Book Summary');$('smT').textContent=window.chART?chART(k,b.t):b.t;$('smA').textContent=window.chAUT?chAUT(b.a):b.a;$('smC').src=cover(k);
  var mins=Math.max(2,Math.round(txt.split(/\s+/).length/200));$('smM').textContent=(AR?'قراءة '+(mins===1?'دقيقة':mins===2?'دقيقتين':mins<=10?spNum(mins)+' دقائق':spNum(mins)+' دقيقة'):mins+' min read')+' · '+(AR?(secs<=10&&secs>2?spNum(secs)+' أقسام':spNum(secs)+' قسمًا'):secs+' sections');
- $('smL').innerHTML=SMI.play+'<span>'+trx('Listen')+'</span>';$('smQ').innerHTML=SMI.chat+'<span>'+trx('Ask Bayan about this book')+'</span>';$('smR').innerHTML=SMI.rm+'<span>'+trx('Remove from my library')+'</span>';
+ $('smL').innerHTML=SMI.play+'<span>'+trx('Listen')+'</span>';$('smQ').innerHTML=SMI.chat+'<span>'+trx('Ask Bayan')+'</span>';$('smQ').setAttribute('aria-label',trx('Ask Bayan about this book'));$('smR').innerHTML=SMI.rm+'<span>'+trx('Remove from my library')+'</span>';
  $('smR').hidden=!(window.bayanHasSummary&&bayanHasSummary(k));SM.setAttribute('aria-label',trx('Book Summary'))}
 function smHB(on){var hd=document.querySelector('#hd .hd-in'),b=document.getElementById('smHB');if(on&&hd&&!b){b=document.createElement('button');b.type='button';b.id='smHB';b.className='sp-hb lg2';b.addEventListener('click',smBack);hd.insertBefore(b,hd.firstChild)}
  if(b)b.innerHTML=SMI.back+'<span>'+trx(SPMETA[smFrom]?SPMETA[smFrom][0]:'My Library')+'</span>';document.body.classList.toggle('sm-sub',!!on)}
