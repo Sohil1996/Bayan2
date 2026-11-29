@@ -4894,6 +4894,65 @@ html[data-bayan="light"] .fs-reset{color:#121520;border-color:rgba(18,21,32,.2)}
 html[data-bayan="light"] .fs-apply{background:#222D53;color:#fff;box-shadow:0 8px 22px rgba(34,45,83,.25)}
 body.fs-open .dock{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.fs-sh,.fs-sc{transition:none}}
+
+/* b_sumview: dedicated summary page */
+.sp-sc[data-sum]{cursor:pointer;transition:border-color .2s,transform .2s}
+.sp-sc[data-sum]:hover{border-color:rgba(239,201,131,.45)!important}
+.sp-sc[data-sum]:focus-visible{outline:2px solid #EFC983;outline-offset:2px}
+body.sm-sub #hd .logo.wm{display:none!important}
+body.sm-sub #hd #smHB{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 15px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));color:#EBEDF2;font:600 13.5px/1 var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[dir=rtl] body.sm-sub #hd #smHB{padding:0 10px 0 15px}html[dir=rtl] body.sm-sub #hd #smHB svg{transform:scaleX(-1)}
+body.sm-sub #hd #smHB:hover{border-color:rgba(239,201,131,.6)}
+html[data-bayan="light"] body.sm-sub #hd #smHB{color:#141824;border-color:rgba(18,21,32,.14);background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.5))}
+.smv .smv-lh{pointer-events:auto}
+#smT:focus{outline:none}
+.smv-hd{display:flex;flex-direction:column;gap:18px}
+.smv-cov{width:112px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.smv .smv-lh h2{margin-bottom:10px!important}
+.smv-meta{margin:14px 0 0;font:500 13px var(--sans);color:#EFC983;letter-spacing:.02em}
+.smv-act{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+.smv-act button{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:600 14px var(--sans)}
+.smv-pri{height:42px;padding:0 20px 0 16px;border-radius:999px;border:0;background:linear-gradient(135deg,#F2D59E,#E3B566);color:#121520;box-shadow:0 8px 22px rgba(235,193,122,.25)}
+html[dir=rtl] .smv-pri{padding:0 16px 0 20px}
+.smv-sec{height:40px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(239,201,131,.5);background:rgba(235,193,122,.08);color:#F2D59E}
+html[dir=rtl] .smv-sec{padding:0 14px 0 18px}
+.smv-sec:hover{background:rgba(235,193,122,.16)}
+.smv-rm{height:34px;padding:0 4px;border:0;background:none;color:rgba(255,255,255,.6);font-weight:500!important}
+.smv-rm:hover{color:#F4A39A}
+.smv-rm[hidden]{display:none!important}
+.smv-act button:focus-visible{outline:2px solid #EFC983;outline-offset:2px}
+.smv-body{max-width:720px;margin:6px 0 0;padding:30px clamp(20px,3vw,40px) 34px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:rgba(255,255,255,.86)}
+.smv-s+.smv-s{margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+.smv-s h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:400 24px/1.25 var(--display);color:#fff}
+.smv-n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(239,201,131,.55);color:#EFC983;font:600 12.5px var(--sans)}
+.smv-s p{margin:0 0 10px;font:400 16.5px/1.75 var(--sans)}
+html[dir=rtl] .smv-s p{font-size:17px;line-height:1.9}
+.smv-s ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.smv-s li{position:relative;padding-inline-start:20px;font:400 16px/1.65 var(--sans)}
+.smv-s li:before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:#EFC983}
+.smv-s li b{color:#fff;font-weight:600}
+.smv-end p{font-style:italic;color:rgba(255,255,255,.6)}
+html[data-bayan="light"] .smv-body{background:rgba(255,255,255,.8);border-color:rgba(18,21,32,.08);color:#2A2E3B;box-shadow:0 14px 40px rgba(26,32,56,.08)}
+html[data-bayan="light"] .smv-s+.smv-s{border-color:rgba(18,21,32,.08)}
+html[data-bayan="light"] .smv-s h3,html[data-bayan="light"] .smv-s li b{color:#121520}
+html[data-bayan="light"] .smv-n{border-color:rgba(30,41,75,.4);color:#1E294B}
+html[data-bayan="light"] .smv-s li:before{background:#B0822E}
+html[data-bayan="light"] .smv-end p{color:rgba(18,21,32,.55)}
+html[data-bayan="light"] .smv-meta{color:#8A6A28}
+html[data-bayan="light"] .smv-pri{background:#222D53;color:#fff;box-shadow:0 8px 22px rgba(34,45,83,.22)}
+html[data-bayan="light"] .smv-sec{color:#1E294B;border-color:rgba(30,41,75,.4);background:#fff}
+html[data-bayan="light"] .smv-rm{color:rgba(18,21,32,.6)}
+html[data-bayan="light"] .smv-rm:hover{color:#B3261E}
+@media (max-width:760px){
+ .smv-hd{flex-direction:row;align-items:center;gap:16px}
+ html body .smv .smv-lh,html[dir=rtl] body .smv .smv-lh{position:static!important;transform:none!important;width:auto!important;left:auto!important;right:auto!important;top:auto!important}
+ .smv-cov{width:76px;border-radius:8px}
+ .smv .smv-lh{padding-top:6px}
+ .smv-act{flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:14px}
+ .smv-body{margin-top:14px;padding:22px 18px 26px;border-radius:20px}
+ .smv-s h3{font-size:21px}
+ .smv-s p{font-size:15.5px}
+}
 </style>
 <script>
 /* v183: Arabic book conversations (Arabic mode answers in Arabic) */
@@ -5393,6 +5452,13 @@ window.chReal=function(n){var q=document.getElementById('cvQ'),f=document.getEle
    <div class="sp-lh"><p class="cv-lk">Your Personal Library</p><h2>My Library</h2><p class="cv-ls">All your saved books, conversations, and character encounters in one place.</p></div>
   <label class="sp-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><input id="spQ" type="search" dir="auto" autocomplete="off" placeholder="Search in your library…" aria-label="Search in your library"></label>
   <div id="spMain"></div>
+ </div>
+</section>
+<section class="auth spc pgov smv" id="smv" role="dialog" aria-modal="true" aria-labelledby="smT" hidden>
+ <div class="au-bg" aria-hidden="true"></div>
+ <div class="sp-page smv-page">
+  <aside class="sp-lh smv-lh"><p class="cv-lk" id="smK">Book Summary</p><div class="smv-hd"><img class="smv-cov" id="smC" alt=""><div><h2 id="smT" dir="auto"></h2><p class="cv-ls" id="smA" dir="auto"></p></div></div><p class="smv-meta" id="smM"></p><div class="smv-act"><button type="button" class="smv-pri" id="smL"></button><button type="button" class="smv-sec" id="smQ"></button><button type="button" class="smv-rm" id="smR"></button></div></aside>
+  <article class="smv-body" id="smB"></article>
  </div>
 </section>
 <section class="auth fvp pgov" id="fvp" role="dialog" aria-modal="true" aria-label="Favorites" hidden>
@@ -6731,6 +6797,7 @@ var AD={"Optional — or pick two characters from the same book":"اختياري
 AD['Show all']='عرض الكل';AD['Show less']='عرض أقل';AD['Duo conversation']=AD['Duo conversation']||'محادثة ثنائية';
 (function(){var X={"View all":"عرض الكل","My Library":"مكتبتي","Your Personal Library":"مكتبتك الشخصية","All your saved books, conversations, and character encounters in one place.":"كل كتبك ومحادثاتك ولقاءاتك مع الشخصيات في مكان واحد.","Every conversation you\u2019ve had with Bayan, newest first.":"كل محادثاتك مع بيان، الأحدث أولًا.","Your conversations with the characters of your books.":"حواراتك مع شخصيات كتبك.","Summaries you added from your chats, ready to read or listen to.":"الملخصات التي أضفتها من محادثاتك، جاهزة للقراءة أو الاستماع.","Books you saved to your favorites.":"الكتب التي حفظتها في مفضلتك.","Favorite Books":"الكتب المفضلة","Character Encounters":"لقاءات الشخصيات","conversation":"محادثة","conversations":"محادثات","encounter":"لقاء","encounters":"لقاءات","summary":"ملخص","summaries":"ملخصات","book":"كتاب","books":"كتب","Search conversations\u2026":"ابحث في المحادثات…","Search encounters\u2026":"ابحث في اللقاءات…","Search summaries\u2026":"ابحث في الملخصات…","Search books\u2026":"ابحث في الكتب…","Pages":"الصفحات","Showing ":"عرض "," of ":" من ","Previous page":"الصفحة السابقة","Next page":"الصفحة التالية","Previous":"السابق","Next":"التالي","Page ":"الصفحة "};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
 (function(){var X={"No summary yet. Ask Bayan to summarize this book, then tap “Add to my library”.": "لا يوجد ملخص بعد. اطلب من بيان تلخيص هذا الكتاب، ثم اضغط «أضف إلى مكتبتي».", "Book summarized": "تم تلخيص الكتاب", "Summary added to your library": "أُضيف الملخص إلى مكتبتك", "Summary removed from your library": "أُزيل الملخص من مكتبتك"};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
+(function(){var X={"Book Summary": "ملخص الكتاب", "Listen": "استمع", "Ask Bayan about this book": "اسأل بيان عن هذا الكتاب", "Remove from my library": "إزالة من مكتبتي", "Read summary": "اقرأ الملخص"};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
 function trA(s){if(Object.prototype.hasOwnProperty.call(AD,s))return AD[s];var m;
   var t=function(x){var r=trA(x);return r===null?x:r};
   if(m=/^Character from (.+)$/.exec(s))return 'شخصية من '+t(m[1]);
@@ -7004,7 +7071,7 @@ function seed(){try{if(localStorage.getItem('bayan-seeded2'))return;localStorage
  if(!ld('bayan-convs').length)sv('bayan-convs',(function(){var e=localStorage.getItem('bayan-lang')!=='ar';return [{id:n-1,k:'coffee',title:e?'Why is coffee served before anything else?':'لماذا تُقدَّم القهوة قبل كل شيء؟',n:6,t:n-D*0.2},{id:n-2,k:'riyhist',title:e?'How did Riyadh become a capital?':'كيف أصبحت الرياض عاصمة؟',n:8,t:n-D*1.5},{id:n-3,k:'jeddah',title:e?'How did Jeddah become the gate to Makkah?':'كيف أصبحت جدة بوابة مكة؟',n:6,t:n-D*3},{id:n-4,k:'hajj',title:e?'How have artists pictured the journey to Makkah?':'كيف صوّر الفنانون الرحلة إلى مكة؟',n:4,t:n-D*6}]})());
  if(!Object.keys(FAV).length)['coffee','riyhist','jeddah','abdulaziz','tawq'].forEach(function(k){if(CAT[k]&&!FAV[k])toggleFav(k)});
  if(!ld('bayan-enc').length){var P=[['coffee','hajj','الضيافة والرحلة'],['riyhist','jeddah','حكاية مدينتين'],['gebelawi','tawq','القدر والانتماء']],e=[];P.forEach(function(x,i){if(CHR[x[0]]&&CHR[x[1]])e.push({id:n-10-i,kind:'duo',names:[CHR[x[0]][0][0],CHR[x[1]][0][0]],ks:[x[0],x[1]],topic:x[2],t:n-D*(i+1)})});sv('bayan-enc',e)}}
-function sumCard(k){var b=CAT[k];return '<div class="sp-sc"><img alt="" src="'+cover(k)+'"><span class="sp-ct"><b dir="auto">'+esc(chART(k,b.t))+'</b><small class="sp-sm" dir="auto">'+esc(chARB(k,b.b))+'</small><em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+tr('2 min read')+'</em></span>'+moreMenu('data-sumx',k,'data-sum="'+k+'"')+'<span class="sp-act"><button type="button" class="sp-rd" data-sum="'+k+'">'+tr('Read summary')+'</button><button type="button" class="sp-pl" data-play="'+k+'" aria-label="'+tr('Play summary')+'" title="'+tr('Play summary')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.500v13a1 1 0 0 0 1.500.9l11-6.500a1 1 0 0 0 0-1.800l-11-6.500A1 1 0 0 0 8 5.500z"/></svg></button></span></div>'}
+function sumCard(k){var b=CAT[k];return '<div class="sp-sc" data-sum="'+k+'" role="button" tabindex="0" aria-label="'+esc(tr('Read summary')+': '+chART(k,b.t))+'"><img alt="" src="'+cover(k)+'"><span class="sp-ct"><b dir="auto">'+esc(chART(k,b.t))+'</b><small class="sp-sm" dir="auto">'+esc(chARB(k,b.b))+'</small><em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+tr('2 min read')+'</em></span>'+moreMenu('data-sumx',k,'data-sum="'+k+'"')+'<span class="sp-act"><button type="button" class="sp-rd" data-sum="'+k+'">'+tr('Read summary')+'</button><button type="button" class="sp-pl" data-play="'+k+'" aria-label="'+tr('Play summary')+'" title="'+tr('Play summary')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.500v13a1 1 0 0 0 1.500.9l11-6.500a1 1 0 0 0 0-1.800l-11-6.500A1 1 0 0 0 8 5.500z"/></svg></button></span></div>'}
 function renderFav(){var n=Object.keys(FAV).length;var sr=$('fvSr');if(sr)sr.style.display=n?'':'none';$('fvS').textContent=n?n+' '+tr(n===1?'saved book':'saved books'):tr('Books you save with the heart will appear here.');$('fvBody').innerHTML=favGrid()}
 function me(){}
 var cur=null;
@@ -7246,7 +7313,7 @@ $('dock').addEventListener('click',function(e){var a=e.target.closest('a');if(!a
  if(id==='dcb'){allClose();if(cl.contains('chat-open')){var f=document.querySelector('#cvForm input');f&&f.focus();return}openBayan();return}
  allClose();if(cl.contains('chat-open'))closeChat();if(typeof dfEl!=='undefined'&&!dfEl.hidden)dfClose();
  var lib=a===di[1];setTimeout(function(){goTo(lib?document.querySelector('section.pop'):null);setTimeout(dockSpy,rm?0:700)},rm?0:80)},true);
-function show(el){if(window.bayanPers)bayanPers.close(true);if(cur&&cur!==el)hide(cur,true);cur=el;dockOn(el===S?'dspace':el===V?'':'');document.body.classList.remove('dflow-open');el.hidden=false;document.body.classList.add('auth-open','page-open');void el.offsetWidth;el.classList.add('go');el.scrollTop=0}
+function show(el){if(window.bayanPers)bayanPers.close(true);if(cur&&cur!==el)hide(cur,true);cur=el;dockOn(el===S||el===SM?'dspace':el===V?'':'');document.body.classList.remove('dflow-open');el.hidden=false;document.body.classList.add('auth-open','page-open');void el.offsetWidth;el.classList.add('go');el.scrollTop=0}
 function hide(el,quick){el.classList.remove('go');if(!quick){dockOn('');document.body.classList.remove('auth-open','page-open');cur=null}setTimeout(function(){el.hidden=true},rm||quick?0:300)}
 function openSpace(t){if(window.bayanBooks)bayanBooks.close(true);if(window.bayanSkel)bayanSkel('cards');if(window.bayanExplore)bayanExplore.close(true);var px=$('prf');if(px&&!px.hidden){px.classList.remove('go');px.hidden=true}sf='all';spP=1;spAnim=true;seed();try{seed3()}catch(e){}sq='';$('spQ').value='';renderSpace();show(S)}
 function openFav(){fq='';var q=$('fvQ');if(q)q.value='';if(window.bayanSkel)bayanSkel('cards');renderFav();show(V)}
@@ -7311,7 +7378,7 @@ function bind(root,again){root.addEventListener('click',function(e){var t=e.targ
  if(b=t.closest('[data-spp]')){if(!b.disabled){spP=+b.dataset.spp;spAnim=true;renderSpace();try{S.scrollTo({top:0,behavior:rm?'auto':'smooth'})}catch(x){}var cb=S.querySelector('.sp-pg [aria-current=page]');if(cb)cb.focus({preventScroll:true})}return}
  if(b=t.closest('[data-sumx]')){var xs=ld('bayan-sumx');xs.push(b.dataset.sumx);sv('bayan-sumx',xs);again();return}
  if(b=t.closest('[data-play]')){if(window.bayanListen)bayanListen.open(b.dataset.play,true);return}
- if(b=t.closest('[data-sum]')){var sk2=b.dataset.sum;closeAny();setTimeout(function(){if(window.bayanReadSummary)bayanReadSummary(sk2);else openBook(sk2)},rm?0:120);return}
+ if(b=t.closest('[data-sum]')){smOpen(b.dataset.sum);return}
  if(b=t.closest('[data-unfav]')){toggleFav(b.dataset.unfav);again();return}
  if(b=t.closest('[data-open]')){var k=b.dataset.open,wasC=document.body.classList.contains('chat-open');closeAny();if(wasC)closeChat();setTimeout(function(){selectBook(k);if(window.openBookChat)window.openBookChat(k);else{var a=$('ask');if(a)a.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'})}},rm?0:(wasC?560:140));return}
  if(b=t.closest('[data-conv]')){var c=ld('bayan-convs').filter(function(x){return x.id==+b.dataset.conv})[0];if(!c)return;closeAny();setTimeout(function(){contConv(c)},rm?0:120);return}
@@ -7320,10 +7387,34 @@ function bind(root,again){root.addEventListener('click',function(e){var t=e.targ
  if(b=t.closest('[data-enc]')){var en=ld('bayan-enc').filter(function(x){return x.id==+b.dataset.enc})[0];if(!en)return;closeAny();setTimeout(function(){contEncLib(en)},rm?0:120);return}
  if(t.closest('[data-go]')){goHome();return}})}
 bind(S,renderSpace);bind(V,renderFav);
+var SM=$('smv'),smK=null,smFrom=null;
+var SMI={play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',chat:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.800 7L4 20.500l1.500-4.600A8 8 0 1 1 21 12z"/></svg>',rm:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'};
+function smEsc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function smRender(){var k=smK,b=CAT[k];if(!b)return;var txt=(window.bayanSummaryText?bayanSummaryText(k):b.b)||'',blocks=txt.split(/\n\s*\n/),secs=0,h='';
+ blocks.forEach(function(bl,i){var ls=bl.split('\n').filter(function(x){return x.trim()});if(!ls.length)return;var head=ls.length>1&&!/^•/.test(ls[0])&&ls[0].length<60?ls.shift():null,inner='',ul=[];
+  function flush(){if(ul.length){inner+='<ul>'+ul.map(function(x){var m=/^(.+?) — (.+)$/.exec(x);return '<li>'+(m?'<b>'+smEsc(m[1])+'</b> — '+smEsc(m[2]):smEsc(x))+'</li>'}).join('')+'</ul>';ul=[]}}
+  ls.forEach(function(l){if(/^•/.test(l))ul.push(l.replace(/^•\s*/,''));else{flush();inner+='<p dir="auto">'+smEsc(l)+'</p>'}});flush();
+  if(head){secs++;h+='<section class="smv-s"><h3 dir="auto"><span class="smv-n">'+spNum(secs)+'</span>'+smEsc(head)+'</h3>'+inner+'</section>'}else h+='<section class="smv-s smv-end">'+inner+'</section>'});
+ $('smB').innerHTML=h;$('smB').scrollTop=0;
+ $('smK').textContent=trx('Book Summary');$('smT').textContent=window.chART?chART(k,b.t):b.t;$('smA').textContent=window.chAUT?chAUT(b.a):b.a;$('smC').src=cover(k);
+ var mins=Math.max(2,Math.round(txt.split(/\s+/).length/200));$('smM').textContent=(AR?'قراءة '+(mins===1?'دقيقة':mins===2?'دقيقتين':mins<=10?spNum(mins)+' دقائق':spNum(mins)+' دقيقة'):mins+' min read')+' · '+(AR?(secs<=10&&secs>2?spNum(secs)+' أقسام':spNum(secs)+' قسمًا'):secs+' sections');
+ $('smL').innerHTML=SMI.play+'<span>'+trx('Listen')+'</span>';$('smQ').innerHTML=SMI.chat+'<span>'+trx('Ask Bayan about this book')+'</span>';$('smR').innerHTML=SMI.rm+'<span>'+trx('Remove from my library')+'</span>';
+ $('smR').hidden=!(window.bayanHasSummary&&bayanHasSummary(k));SM.setAttribute('aria-label',trx('Book Summary'))}
+function smHB(on){var hd=document.querySelector('#hd .hd-in'),b=document.getElementById('smHB');if(on&&hd&&!b){b=document.createElement('button');b.type='button';b.id='smHB';b.className='sp-hb lg2';b.addEventListener('click',smBack);hd.insertBefore(b,hd.firstChild)}
+ if(b)b.innerHTML=SMI.back+'<span>'+trx(SPMETA[smFrom]?SPMETA[smFrom][0]:'My Library')+'</span>';document.body.classList.toggle('sm-sub',!!on)}
+function smOpen(k){if(!CAT[k])return;smK=k;smFrom=(cur===S)?sf:'all';smRender();var wasS=cur===S;show(SM);SM.scrollTop=0;document.body.classList.remove('sp-sub');smHB(true);var f=$('smT');f.tabIndex=-1;setTimeout(function(){f&&f.focus({preventScroll:true})},rm?0:320)}
+function smBack(){smHB(false);var ret=smK;show(S);spAnim=false;renderSpace();setTimeout(function(){var c=S.querySelector('.sp-sc[data-sum="'+ret+'"]');if(c){c.scrollIntoView({block:'center'});c.focus({preventScroll:true})}},rm?0:80)}
+$('smL').addEventListener('click',function(){if(window.bayanListen)bayanListen.open(smK,true)});
+$('smQ').addEventListener('click',function(){var k=smK;smHB(false);closeAny();setTimeout(function(){if(window.openBookChat)openBookChat(k)},rm?0:140)});
+$('smR').addEventListener('click',function(){if(window.bayanRemoveSummary)bayanRemoveSummary(smK);say(trx('Summary removed from your library'));smBack()});
+new MutationObserver(function(){if(SM.hidden)document.body.classList.remove('sm-sub')}).observe(SM,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(function(){if(!SM.hidden&&smK){smRender();smHB(true)}}).observe(document.documentElement,{attributes:true,attributeFilter:['dir']});
+S.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.sp-sc[data-sum]')){e.preventDefault();smOpen(e.target.dataset.sum)}});
+
 $('fvQ').addEventListener('input',function(){fq=this.value.trim().toLowerCase();renderFav()});
 $('spQ').addEventListener('input',function(){sq=this.value.trim().toLowerCase();spP=1;renderSpace()});
 $('spcX').onclick=closeAny;$('fvpX').onclick=closeAny;
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur&&!cur.hidden){closeAny();e.stopImmediatePropagation()}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur&&!cur.hidden){if(cur===SM)smBack();else closeAny();e.stopImmediatePropagation()}},true);
 var pm=$('pmSpace');if(pm)pm.addEventListener('click',function(){if(typeof pmClose==='function')pmClose();openSpace('conv')});
 document.querySelector('.favb').addEventListener('click',function(e){e.preventDefault();openFav()});
 document.querySelectorAll('a.logo').forEach(function(a){a.addEventListener('click',function(){if(cur)closeAny();var px=$('prf');if(px&&!px.hidden)$('pfX').click()},true)});
