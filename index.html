@@ -4830,6 +4830,16 @@ html[data-bayan="light"] body .cbk-sum svg{color:#B0822E}
 html[data-bayan="light"] body .cbk-sum:hover{border-color:#1E294B;background:rgba(30,41,75,.06)}
 html[data-bayan="light"] body .rl-sum{border-color:rgba(18,21,32,.16)}
 @media (max-width:480px){.cbk-sum{height:32px;padding:0 12px 0 10px;font-size:12.5px}html[dir=rtl] .cbk-sum{padding:0 10px 0 12px}.rl-sum{padding:0!important}}
+
+/* b_lib2: back pill replaces the logo on section pages */
+.sp-hb{display:none}
+body.sp-sub #hd .logo.wm{display:none!important}
+body.sp-sub #hd .sp-hb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 15px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));color:#EBEDF2;font:600 13.5px/1 var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:border-color .2s,filter .2s}
+html[dir=rtl] body.sp-sub #hd .sp-hb{padding:0 10px 0 15px}
+html[dir=rtl] body.sp-sub #hd .sp-hb svg{transform:scaleX(-1)}
+body.sp-sub #hd .sp-hb:hover{border-color:rgba(239,201,131,.6);filter:brightness(1.1)}
+body.sp-sub #hd .sp-hb:focus-visible{outline:2px solid #EFC983;outline-offset:2px}
+html[data-bayan="light"] body.sp-sub #hd .sp-hb{color:#141824;border-color:rgba(18,21,32,.14);background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.5))}
 </style>
 <script>
 /* v183: Arabic book conversations (Arabic mode answers in Arabic) */
@@ -6883,11 +6893,14 @@ function spPager(){var pp=SPPER[sf]||12,pc=Math.ceil(spT/pp);if(pc<=1)return '';
  return h+'</span><span class="bk-pg-m" aria-hidden="true">'+spNum(spP)+' / '+spNum(pc)+'</span><button type="button" class="bk-pg-a nx" data-spp="'+(spP+1)+'"'+(spP===pc?' disabled':'')+' aria-label="'+tr('Next page')+'"><span>'+tr('Next')+'</span>'+ch+'</button></div></nav>'}
 var SPLH=null;
 function trx(x){var r=tr(x);return r||x}
+function spHB(on){var hd=document.querySelector('#hd .hd-in'),b=document.getElementById('spHB');if(on&&hd&&!b){b=document.createElement('button');b.type='button';b.id='spHB';b.className='sp-hb lg2';b.addEventListener('click',function(){spGo('all')});hd.insertBefore(b,hd.firstChild)}
+ if(b)b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>'+trx('My Library')+'</span>';
+ document.body.classList.toggle('sp-sub',!!on&&!S.hidden)}
+new MutationObserver(function(){if(S.hidden)document.body.classList.remove('sp-sub');else if(SPMETA[sf])document.body.classList.add('sp-sub')}).observe(S,{attributes:true,attributeFilter:['hidden']});
 function spHeadUI(){var lh=S.querySelector('.sp-lh');if(!lh)return;SPLH={k:'Your Personal Library',h:'My Library',d:'All your saved books, conversations, and character encounters in one place.'};
  var bk=lh.querySelector('.sp-back'),ct=lh.querySelector('.sp-cnt'),m=SPMETA[sf];
- if(!m){if(bk)bk.remove();if(ct)ct.remove();lh.querySelector('.cv-lk').textContent=trx(SPLH.k);lh.querySelector('h2').textContent=trx(SPLH.h);lh.querySelector('.cv-ls').textContent=trx(SPLH.d);S.setAttribute('aria-label',trx('My Library'));return}
- if(!bk){bk=document.createElement('button');bk.type='button';bk.className='sp-back';bk.setAttribute('data-spback','');lh.insertBefore(bk,lh.firstChild)}
- bk.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>'+trx('My Library')+'</span>';
+ spHB(!!m);if(bk)bk.remove();bk=null;
+ if(!m){if(ct)ct.remove();lh.querySelector('.cv-lk').textContent=trx(SPLH.k);lh.querySelector('h2').textContent=trx(SPLH.h);lh.querySelector('.cv-ls').textContent=trx(SPLH.d);S.setAttribute('aria-label',trx('My Library'));return}
  if(!ct){ct=document.createElement('p');ct.className='sp-cnt';lh.appendChild(ct)}
  var n=sf==='conv'||sf==='enc'||sf==='sum'||sf==='books'?spT:0;
  lh.querySelector('.cv-lk').textContent=trx('Your Personal Library');lh.querySelector('h2').textContent=trx(m[0]);lh.querySelector('.cv-ls').textContent=trx(m[1]);ct.textContent=spNum(n)+' '+trx(n===1?m[2]:m[3]);S.setAttribute('aria-label',trx(m[0]))}
