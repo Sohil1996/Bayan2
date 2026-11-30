@@ -8315,7 +8315,7 @@ names();view();decorateW();decorateP();
 
 <script>
 (function(){var st=0,q=[];
- window.bayanReadBook=function(k,o){if(window.BayanReader){BayanReader.open(k,o);return}q.push([k,o]);if(st)return;st=1;var v='11302039',l=document.createElement('link');l.rel='stylesheet';l.href='reader.css?v='+v;document.head.appendChild(l);var sc=document.createElement('script');sc.src='reader.js?v='+v;sc.onload=function(){var go=function(){q.forEach(function(a){BayanReader.open(a[0],a[1])});q=[]};if(l.sheet)go();else l.onload=go};document.head.appendChild(sc)};
+ window.bayanReadBook=function(k,o){if(window.BayanReader){BayanReader.open(k,o);return}q.push([k,o]);if(st)return;st=1;var v='11302042',l=document.createElement('link');l.rel='stylesheet';l.href='reader.css?v='+v;document.head.appendChild(l);var sc=document.createElement('script');sc.src='reader.js?v='+v;sc.onload=function(){var go=function(){q.forEach(function(a){BayanReader.open(a[0],a[1])});q=[]};if(l.sheet)go();else l.onload=go};document.head.appendChild(sc)};
 })();
 </script>
 
@@ -8332,6 +8332,7 @@ function vis(id){var e=D.getElementById(id);return !!(e&&!e.hidden&&getComputedS
 function ctxk(){try{var c=W.__cvCtx&&__cvCtx();return c&&c.k&&CAT()[c.k]?c.k:null}catch(e){return null}}
 function cur(){var B=D.body.classList;
  var rs=W.BayanReader&&BayanReader.state&&BayanReader.state();if(rs)return '/book/'+rs.k+'/read'+(rs.ci?'/'+(rs.ci+1):'');
+ var ex=W.__routeExtra&&__routeExtra.cur();if(ex)return ex;
  if(vis('smv')&&W.__sp){var s0=__sp();if(s0.sm)return '/library/summaries/'+s0.sm}
  if(vis('auth'))return (W.__authMode&&__authMode()==='up')?'/signup':'/login';
  if(vis('uni')&&ctxk())return '/book/'+ctxk()+'/explore';
@@ -8339,7 +8340,7 @@ function cur(){var B=D.body.classList;
  if(vis('prf')){var t=(D.getElementById('pfCard')||{dataset:{}}).dataset.tab;return '/profile'+(t&&t!=='info'&&PF[t]?'/'+PF[t]:'')}
  if(vis('fvp'))return '/favorites';
  if(vis('spc')&&W.__sp){var s1=__sp();return '/library'+(SPM[s1.sf]?'/'+SPM[s1.sf]:'')}
- if(B.contains('exp-open'))return '/explore';
+ if(B.contains('exp-open'))return '/'+(W.__routeExplore||'explore');
  if(B.contains('bks-open'))return '/books';
  return '/'}
 function norm(p){p=(p||'/').replace(/\/+$/,'')||'/';try{p=decodeURIComponent(p)}catch(e){}return p}
@@ -8351,7 +8352,7 @@ function sync(){if(applying)return;var c=cur();if(c===lastSync){pend=null;return
  try{history[replace?'replaceState':'pushState']({p:c},'',c+(c==='/'?location.hash:''))}catch(e){}
  lastSync=c;pend=null;title(c)}
 function title(c){var b=D.title.split(' · ').pop(),m=c.match(/^\/book\/([^/]+)/),k=m&&m[1],nm=k&&CAT()[k]?CAT()[k].t:'';
- var t=k?(nm+(/\/read/.test(c)?' — '+(D.documentElement.dir==='rtl'?'قراءة':'Reading'):'')):({'/explore':'Explore','/books':'Books','/favorites':'Favorites','/login':'Log in','/signup':'Sign up'})[c]||(/^\/library/.test(c)?'My Library':/^\/profile/.test(c)?'Profile':'');
+ var t=k?(nm+(/\/read/.test(c)?' — '+(D.documentElement.dir==='rtl'?'قراءة':'Reading'):'')):({'/explore':'Explore','/archive':'Heritage Archive','/gallery':'Virtual Gallery','/books':'Books','/favorites':'Favorites','/login':'Log in','/signup':'Sign up'})[c]||(/^\/archive\//.test(c)?'Heritage Archive':/^\/library/.test(c)?'My Library':/^\/profile/.test(c)?'Profile':'');
  if(!W.__baseTitle)W.__baseTitle=D.title;D.title=t?t+' · '+W.__baseTitle:W.__baseTitle}
 setInterval(sync,150);
 function wait(ms,fn){setTimeout(fn,RM?Math.min(ms,60):ms)}
@@ -8359,6 +8360,7 @@ function closeAll(keep){var did=0,B=D.body.classList;
  if(keep!=='read'&&W.BayanReader&&BayanReader.isOpen()){BayanReader.close();did=1}
  if(keep!=='auth'&&vis('auth')&&W.__authClose){__authClose();did=1}
  if(keep!=='chat'&&B.contains('chat-open')&&W.__closeChat){__closeChat();did=1}
+ if(W.__routeExtra){if(__routeExtra.close(keep))did=1}
  if(keep!=='page'){if(vis('spc')||vis('fvp')||vis('prf')||vis('smv')){try{bayanSpace.close()}catch(e){}did=1}
   if(B.contains('exp-open')){try{bayanExplore.close(true)}catch(e){}did=1}
   if(B.contains('bks-open')){try{bayanBooks.close(true)}catch(e){}did=1}}
@@ -8367,7 +8369,8 @@ function signed(){try{return !!JSON.parse(localStorage.getItem('bayan-user'))}ca
 function apply(path,first){path=norm(path);var c=cur();if(c===path){lastSync=path;return}applying=1;var seg=path.split('/').filter(Boolean),k=seg[1],done=function(){setTimeout(function(){lastSync=cur();applying=0;if(lastSync!==path){try{history.replaceState({p:lastSync},'',lastSync)}catch(e){}}title(lastSync)},RM?80:900)};
  var after=function(fn){var d=closeAll(seg[0]==='book'&&seg[2]==='read'?'read':seg[0]==='book'&&!seg[2]&&ctxk()===k?'chat':'');wait(d&&!first?650:0,function(){try{fn()}catch(e){}done()})};
  if(!seg.length){closeAll();wait(first?0:500,done);return}
- if(seg[0]==='explore')return after(function(){bayanExplore.open()});
+ if(W.__routeExtra&&__routeExtra.apply(seg,after))return;
+ if(seg[0]===(W.__routeExplore||'explore'))return after(function(){bayanExplore.open()});
  if(seg[0]==='books')return after(function(){bayanBooks.open()});
  if(seg[0]==='favorites')return after(function(){bayanSpace.fav()});
  if(seg[0]==='login'||seg[0]==='signup')return after(function(){bayanAuth(seg[0]==='signup'?'up':'in')});
@@ -8375,7 +8378,7 @@ function apply(path,first){path=norm(path);var c=cur();if(c===path){lastSync=pat
  if(seg[0]==='library')return after(function(){bayanSpace.open();var f=SPI[seg[1]];if(seg[1]==='summaries'&&seg[2]&&CAT()[seg[2]]){wait(260,function(){__spGo('sum');wait(200,function(){__smOpen(seg[2])})})}else if(f)wait(260,function(){__spGo(f)})});
  if(seg[0]==='chat')return after(function(){});
  if(seg[0]==='book'&&CAT()[k]){
-  if(seg[2]==='read'){var n=parseInt(seg[3],10);return after(function(){bayanReadBook(k,n>0?{ch:n-1}:{})})}
+  if(seg[2]==='read'&&W.bayanReadBook){var n=parseInt(seg[3],10);return after(function(){bayanReadBook(k,n>0?{ch:n-1}:{})})}
   if(ctxk()===k&&D.body.classList.contains('chat-open')){if(W.BayanReader&&BayanReader.isOpen())BayanReader.close();if(seg[2]==='explore'&&W.bayanUniverse)bayanUniverse();else if(vis('uni')){var ub=D.getElementById('uniBack');if(ub)ub.click()}done();return}
   return after(function(){openBookChat(k);if(seg[2]==='explore')wait(1100,function(){if(W.bayanUniverse)bayanUniverse()})})}
  applying=0;try{history.replaceState({p:'/'},'','/')}catch(e){}lastSync='/'}
