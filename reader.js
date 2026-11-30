@@ -116,10 +116,11 @@ function auVol(){if(AU.master)AU.master.gain.value=S.vol*.6}
 /* ---------------- state ---------------- */
 var R=null,ST={k:null,ed:null,lang:'en',book:null,ci:0,page:0,pages:1,pi:0,open:false,focus:false,fi:0,end:false,from:null};
 var BOOKS={};
-function edsFor(k){var a=[];if(ORIG[k])a.push('orig');if(W.__RDATA&&W.__RDATA[k])a.push('ret');a.push('sum');return a}
-function edName(e){return e==='orig'?T('Original text','النص الأصلي'):e==='ret'?T(brand()+' retelling','رواية '+brand()):T('Summary edition','نسخة الملخص')}
+function sampleOf(k){var b=CAT()[k];return b&&b.l==='AR'?'_sample_ar':'_sample_en'}
+function edsFor(k){var a=['orig'];if(W.__RDATA&&W.__RDATA[k])a.push('ret');a.push('sum');return a}
+function edName(e){return e==='orig'?(ORIG[ST.k]?T('Original text','النص الأصلي'):T('Full book (sample text)','كتاب كامل (نص نموذجي)')):e==='ret'?T(brand()+' retelling','رواية '+brand()):T('Summary edition','نسخة الملخص')}
 function load(k,ed,lang,cb){var key=k+'|'+ed+'|'+lang;if(BOOKS[key]){cb(BOOKS[key]);return}
- if(ed==='orig'){fetch((CFG.base||'')+'books/'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var b={k:k,ed:ed,dir:'ltr',lang:'en',src:d.src,trn:d.tr,kind:d.ed,ch:d.ch.map(function(c){return {t:c.t,s:c.s||'',p:c.p}})};BOOKS[key]=b;cb(b)}).catch(function(){load(k,'sum',lang,cb)});return}
+ if(ed==='orig'){var fk=ORIG[k]?k:sampleOf(k);fetch((CFG.base||'')+'books/'+fk+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var arB=fk==='_sample_ar';var b={k:k,ed:ed,dir:arB?'rtl':'ltr',lang:arB?'ar':'en',src:d.src,trn:d.tr,kind:d.ed,sample:ORIG[k]?null:{t:d.ttl,a:d.au},ch:d.ch.map(function(c){return {t:c.t,s:c.s||'',p:c.p}})};BOOKS[key]=b;cb(b)}).catch(function(){load(k,'sum',lang,cb)});return}
  if(ed==='ret'){var R0=W.__RDATA[k],ar=lang==='ar';var b={k:k,ed:ed,dir:ar?'rtl':'ltr',lang:lang,kind:'prose',ch:R0.map(function(x){return {t:ar?x[2]:x[0],p:[ar?x[3]:x[1]],alt:{t:ar?x[0]:x[2],p:[ar?x[1]:x[3]]}}})};BOOKS[key]=b;cb(b);return}
  var txt=(W.bayanSummaryText?bayanSummaryText(k):'')||'',ch=[];txt.split(/\n\s*\n/).forEach(function(bl){var ls=bl.split('\n').filter(function(x){return x.trim()});if(!ls.length)return;var head=ls.length>1&&!/^•/.test(ls[0])&&ls[0].length<60?ls.shift():null;if(head||!ch.length)ch.push({t:head||T('Summary','الملخص'),p:[]});ls.forEach(function(l){ch[ch.length-1].p.push(l.replace(/^•\s*/,'• '))})});
  var b2={k:k,ed:'sum',dir:isAr(txt)?'rtl':'ltr',lang:isAr(txt)?'ar':'en',kind:'prose',ch:ch.filter(function(c){return c.p.length})};BOOKS[key]=b2;cb(b2)}
@@ -162,7 +163,7 @@ function ptext(p){return /^§[SDVA]/.test(p)?p.slice(2):p}
 function marks(text,hls){if(!hls.length)return esc(text);hls=hls.slice().sort(function(a,b){return a.s-b.s});var o='',at=0;hls.forEach(function(h){if(h.s<at||h.e>text.length||h.e<=h.s)return;o+=esc(text.slice(at,h.s))+'<mark class="rx-hl c'+h.c+(h.n?' hn':'')+'" data-h="'+h.id+'">'+esc(text.slice(h.s,h.e))+'</mark>';at=h.e});return o+esc(text.slice(at))}
 function chHls(ci){return hlAll().filter(function(h){return h.k===ST.k&&h.ed===ST.ed&&h.lang===ST.book.lang&&h.ch===ci&&h.kind!=='th'})}
 function renderChapter(){var b=ST.book,c=b.ch[ST.ci],hs=chHls(ST.ci),h='',sbs=S.side&&ST.ed==='ret';
- h+='<header class="rx-chh"><small>'+esc(b.ed==='orig'?(b.kind==='play'?T('Scene','المشهد')+' '+N(ST.ci+1)+' / '+N(b.ch.length):T('Chapter','الفصل')+' '+N(ST.ci+1)+' / '+N(b.ch.length)):edName(b.ed))+'</small><h2 dir="auto">'+esc(c.t)+'</h2>'+(c.s?'<p dir="auto">'+esc(c.s)+'</p>':'')+'</header>';
+ h+='<header class="rx-chh"><small>'+esc(b.ed==='orig'&&b.sample?T('Chapter','الفصل')+' '+N(ST.ci+1)+' / '+N(b.ch.length):b.ed==='orig'?(b.kind==='play'?T('Scene','المشهد')+' '+N(ST.ci+1)+' / '+N(b.ch.length):T('Chapter','الفصل')+' '+N(ST.ci+1)+' / '+N(b.ch.length)):edName(b.ed))+'</small><h2 dir="auto">'+esc(c.t)+'</h2>'+(c.s?'<p dir="auto">'+esc(c.s)+'</p>':'')+(b.sample&&ST.ci===0?'<p class="rx-smp">'+esc(T('Sample text so you can try reading: ','نص نموذجي لتجربة القراءة: ')+b.sample.t+' — '+b.sample.a+T(' (public domain). This book’s own text will appear here once it’s licensed.',' (ملكية عامة). سيظهر نص هذا الكتاب هنا بعد ترخيصه.'))+'</p>':'')+'</header>';
  c.p.forEach(function(p,i){var cl=pclass(p),tx=ptext(p),ph=hs.filter(function(x){return x.p===i});
   if(sbs){var alt=c.alt&&c.alt.p[i]||'';h+='<div class="rx-pair"><p data-i="'+i+'" dir="'+b.dir+'" class="rx-p '+cl+'">'+marks(tx,ph)+'</p><p class="rx-p rx-alt" dir="'+(b.dir==='rtl'?'ltr':'rtl')+'">'+esc(alt)+'</p></div>'}
   else h+='<p data-i="'+i+'" class="rx-p '+cl+'">'+marks(tx,ph)+'</p>'});
@@ -271,7 +272,7 @@ function panOpen(which,tab){var P=R.querySelector('.rx-pan'),bd=P.querySelector(
   seg(T('Page turning','تقليب الصفحات'),'mode',[['page',T('Pages','صفحات')],['scroll',T('Scroll','تمرير')]],S.mode)+
   (eds.length>1?seg(T('Edition','النسخة'),'ed',eds.map(function(e){return [e,edName(e)]}),ST.ed):'')+
   (ST.ed==='ret'?seg(T('Language','اللغة'),'lang',[['en','English'],['ar','العربية']],ST.book.lang)+'<div class="rx-set"><label class="rx-tg"><span>'+T('Side by side: English and Arabic','جنبًا إلى جنب: العربية والإنجليزية')+'</span><button type="button" role="switch" aria-checked="'+!!S.side+'" data-a="set" data-k="side" class="rx-sw2"><i></i></button></label></div>':'')+
-  (ST.ed==='orig'?'<p class="rx-src">'+esc((ST.book.src||'')+(ST.book.trn?' · '+T('Translated by ','ترجمة ')+ST.book.trn:''))+' · '+T('Public domain','ملكية عامة')+'</p>':ST.ed==='sum'?'<p class="rx-src">'+T('The full text of this book isn’t available to read here yet. You’re reading '+brand()+'’s summary.','النص الكامل لهذا الكتاب غير متاح للقراءة هنا بعد. أنت تقرأ ملخص '+brand()+'.')+'</p>':'<p class="rx-src">'+T(brand()+' retelling: a short, faithful retelling in English and Arabic, not the original text.','رواية '+brand()+': إعادة سرد قصيرة وأمينة بالعربية والإنجليزية، وليست النص الأصلي.')+'</p>')}
+  (ST.ed==='orig'&&ST.book.sample?'<p class="rx-src">'+esc(T('Sample text: ','نص نموذجي: ')+ST.book.sample.t+' — '+ST.book.sample.a+' · '+(ST.book.src||''))+'</p>':ST.ed==='orig'?'<p class="rx-src">'+esc((ST.book.src||'')+(ST.book.trn?' · '+T('Translated by ','ترجمة ')+ST.book.trn:''))+' · '+T('Public domain','ملكية عامة')+'</p>':ST.ed==='sum'?'<p class="rx-src">'+T('The full text of this book isn’t available to read here yet. You’re reading '+brand()+'’s summary.','النص الكامل لهذا الكتاب غير متاح للقراءة هنا بعد. أنت تقرأ ملخص '+brand()+'.')+'</p>':'<p class="rx-src">'+T(brand()+' retelling: a short, faithful retelling in English and Arabic, not the original text.','رواية '+brand()+': إعادة سرد قصيرة وأمينة بالعربية والإنجليزية، وليست النص الأصلي.')+'</p>')}
  if(which==='mood'){hd.textContent=T('Scene mood','أجواء المشهد');var m=MOODS[ST.mood]||MOODS.quiet;
   h='<div class="rx-moodnow" style="--c1:'+m.c1+';--c2:'+m.c2+'"><small>'+T('Now','الآن')+'</small><b>'+esc(T(m.n[0],m.n[1]))+'</b><span>'+(S.moodPick==='auto'?T('Picked from this chapter','مختارة من هذا الفصل'):T('Chosen by you','اخترتها أنت'))+'</span></div>'+
   '<div class="rx-set"><label class="rx-tg"><span>'+T('Show the mood (soft colours)','أظهر الأجواء (ألوان هادئة)')+'</span><button type="button" role="switch" aria-checked="'+!!S.moodVis+'" data-a="set" data-k="moodVis" class="rx-sw2"><i></i></button></label></div>'+
@@ -324,13 +325,13 @@ function hlSaveNote(id){var ta=R.querySelector('.rx-nt'),all=hlAll();all.forEach
 function hlDelete(id){sv('bayan-rx-hl',hlAll().filter(function(x){return x.id!==id}));noteClose();rerenderKeep();if(!R.querySelector('.rx-pan').hidden&&R.dataset.pan==='toc')panOpen('toc','nt');toast(T('Removed','أُزيل'))}
 
 /* ---------------- Ask the margin ---------------- */
-function retFor(ci){var RD=W.__RDATA&&W.__RDATA[ST.k];if(!RD)return null;var i=Math.min(RD.length-1,Math.floor((ci+.5)/ST.book.ch.length*RD.length));return RD[i]}
-function people(){var C=W.__CHR&&W.__CHR[ST.k];return C||[]}
+function retFor(ci){if(ST.book&&ST.book.sample)return null;var RD=W.__RDATA&&W.__RDATA[ST.k];if(!RD)return null;var i=Math.min(RD.length-1,Math.floor((ci+.5)/ST.book.ch.length*RD.length));return RD[i]}
+function people(){if(ST.book&&ST.book.sample)return [];var C=W.__CHR&&W.__CHR[ST.k];return C||[]}
 function findPeople(text){var t=(text||'').toLowerCase(),fq={};people().forEach(function(c){String(c[0]).toLowerCase().split(/[\s\-]+/).forEach(function(w){fq[w]=(fq[w]||0)+1})});return people().filter(function(c){var n=String(c[0]).toLowerCase(),parts=n.split(/[\s\-]+/).filter(function(w){return w.length>3&&fq[w]===1&&!/^(the|lady|king|prince|count|countess|princess|al|bin|ibn|sir|witches)$/.test(w)});return t.indexOf(n)>-1||parts.some(function(w){return new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t)})})}
 function selAsk(kind){var si=ST.sel;if(!si)return;selClear();var tx=si.tx,one=tx.trim().split(/\s+/).length<=3,w=tx.trim().toLowerCase().replace(/[^a-z'\-\s]/g,'').trim(),ar=uiAr(),h='',acts='';
  if(kind==='explain'){var g=GL[w];if(g)h='<p class="rx-term"><b dir="auto">'+esc(tx.trim())+'</b> — '+esc(ar?g[1]:g[0])+'</p>'+(ar?'':'<p class="rx-tra" dir="rtl">'+esc(g[1])+'</p>');
   var rt=retFor(ST.ci);if(rt)h+='<h4>'+T('What’s happening here','ماذا يحدث هنا')+'</h4><p dir="auto">'+esc(ar?rt[3]:rt[1])+'</p>';
-  else{var sb=(W.bayanSummaryText?bayanSummaryText(ST.k):'').split(/\n\s*\n/);var pick=sb[Math.min(sb.length-1,1+Math.floor(ST.ci/ST.book.ch.length*(sb.length-2)))]||'';if(pick)h+='<h4>'+T('In the story so far','في القصة حتى الآن')+'</h4><p dir="auto">'+esc(pick.split('\n').slice(-1)[0])+'</p>'}
+  else if(!ST.book.sample){var sb=(W.bayanSummaryText?bayanSummaryText(ST.k):'').split(/\n\s*\n/);var pick=sb[Math.min(sb.length-1,1+Math.floor(ST.ci/ST.book.ch.length*(sb.length-2)))]||'';if(pick)h+='<h4>'+T('In the story so far','في القصة حتى الآن')+'</h4><p dir="auto">'+esc(pick.split('\n').slice(-1)[0])+'</p>'}
   if(!h)h='<p>'+T('There’s no note for this passage yet.','لا توجد ملاحظة لهذا المقطع بعد.')+'</p>';
   noteShow(T('Explain','اشرح'),'<blockquote dir="auto">'+esc(tx)+'</blockquote>'+h,'<button type="button" class="rx-btn2" data-a="nchat" data-q="'+esc((ar?'اشرح لي هذا المقطع: ':'Explain this passage: ')+'“'+tx.slice(0,300)+'”')+'">'+IC.chat+'<span>'+T('Ask '+brand()+' more','اسأل '+brand()+' أكثر')+'</span></button>',si.p);return}
  if(kind==='tr'){var cP=ST.book.ch[ST.ci];if(ST.ed==='ret'&&cP.alt){h='<p dir="'+(ST.book.dir==='rtl'?'ltr':'rtl')+'">'+esc(cP.alt.p[0])+'</p><p class="rx-src">'+T('The matching paragraph in the other language.','الفقرة المقابلة باللغة الأخرى.')+'</p>'}
@@ -356,7 +357,7 @@ function scenePeople(wide){var t=S.mode==='scroll'?pageText():pageText();var f=f
 function cast(){var c=R&&R.querySelector('.rx-cast');if(!c||!ST.book)return;var ps=scenePeople().slice(0,5);c.innerHTML=ps.map(function(p){return '<button type="button" class="rx-castb" data-a="talk" data-n="'+esc(p[0])+'" title="'+esc(T('Talk to ','تحدّث مع ')+p[0])+'"><span class="rx-av">'+av(p)+'</span><span dir="auto">'+esc(p[0])+'</span></button>'}).join('');c.classList.toggle('on',!!ps.length)}
 
 /* ---------------- where am I (map + timeline) ---------------- */
-function whereHTML(){var U=W.__UNI&&W.__UNI[ST.k],h='';var spo=false;try{spo=localStorage.getItem('bayan-spo')==='1'}catch(e){}
+function whereHTML(){if(ST.book.sample)return '<p class="rx-empty">'+T('You’re reading sample text, so there’s no place on this book’s map to show yet.','أنت تقرأ نصًا نموذجيًا، لذا لا يوجد مكان على خريطة هذا الكتاب لعرضه بعد.')+'</p>';var U=W.__UNI&&W.__UNI[ST.k],h='';var spo=false;try{spo=localStorage.getItem('bayan-spo')==='1'}catch(e){}
  var chText=ST.book.ch[ST.ci].p.map(ptext).join(' ').toLowerCase()+' '+String(ST.book.ch[ST.ci].s||'').toLowerCase()+' '+ST.book.ch[ST.ci].t.toLowerCase();
  if(U&&U.loc&&U.loc.length){var hit=U.loc.map(function(l,i){var ws=String(l[0]).toLowerCase().replace(/^the\s+/,'').split(/[\s,]+/).filter(function(w){return w.length>3});var sc=ws.reduce(function(a,w){return a+(chText.split(w).length-1)},0);return {l:l,i:i,sc:sc}}).sort(function(a,b){return b.sc-a.sc});
   var cur=hit[0]&&hit[0].sc>0?hit[0]:null;h+='<h4>'+T('On the map','على الخريطة')+'</h4>';
@@ -422,13 +423,13 @@ function quoteShare(){if(!QC||!navigator.share)return;QC.toBlob(function(b){var 
 
 /* ---------------- open / close ---------------- */
 function open(k,opt){opt=opt||{};if(!CAT()[k])return;if(!R)build();fontsLoad();ST.k=k;ST.open=true;ST.focus=false;R.classList.remove('rx-focus');var p=posAll()[k];
- var eds=edsFor(k),ed=opt.ed||(p&&eds.indexOf(p.ed)>-1?p.ed:eds[0]),lang=opt.lang||(p&&p.ed===ed?p.lang:null)||(uiAr()?'ar':'en');ST.ed=ed;
+ var eds=edsFor(k),ed=opt.ed||(p&&eds.indexOf(p.ed)>-1&&p.ed!=='sum'?p.ed:eds[0]),lang=opt.lang||(p&&p.ed===ed?p.lang:null)||(uiAr()?'ar':'en');ST.ed=ed;
  R.querySelector('.rx-bk').textContent=bookTitle(k);R.querySelector('.rx-bt').textContent=T('Back','رجوع');R.querySelector('.rx-back').setAttribute('aria-label',T('Close the reader','أغلق القارئ'));R.setAttribute('aria-label',T('Reading ','قراءة ')+bookTitle(k));
  var lab={toc:T('Contents','المحتويات')+' (T)',search:T('Search','بحث')+' (/)',aa:T('Reading settings','إعدادات القراءة')+' (A)',mood:T('Scene mood','أجواء المشهد')+' (M)',listen:T('Read aloud','القراءة بصوت')+' (L)',people:T('Who’s in this scene','من في هذا المشهد'),where:T('Where am I','أين أنا'),focus:T('Focus mode','وضع التركيز')+' (F)',bm:T('Bookmark','علامة')+' (B)',more:T('More','المزيد')};
  R.querySelectorAll('.rx-tools [data-a]').forEach(function(b){var l=lab[b.dataset.a];if(l){b.setAttribute('aria-label',l);b.title=l}});
  R.querySelector('.rx-cols').innerHTML='<div class="rx-loading"><i></i><i></i><i></i></div>';R.hidden=false;D.body.classList.add('rx-open');applyS();void R.offsetWidth;R.classList.add('go');bars(true);
- load(k,ed,lang,function(b){ST.book=b;ST.ed=b.ed;applyS();var ci=opt.ch!=null?opt.ch:(p&&p.ed===b.ed?p.ch:0),pi=opt.p!=null?opt.p:(p&&p.ed===b.ed?p.p:0);ci=Math.min(ci,b.ch.length-1);goChapter(ci,pi,true);if(opt.flash)flash(pi);
-  R.querySelector('.rx-view').focus({preventScroll:true});if(p&&opt.ch==null)previously(p);savePos()})}
+ load(k,ed,lang,function(b){ST.book=b;ST.ed=b.ed;applyS();var ci=opt.ch!=null?opt.ch:(p&&p.ed===b.ed&&p.lang===b.lang?p.ch:0),pi=opt.p!=null?opt.p:(p&&p.ed===b.ed&&p.lang===b.lang?p.p:0);ci=Math.min(ci,b.ch.length-1);goChapter(ci,pi,true);if(opt.flash)flash(pi);
+  R.querySelector('.rx-view').focus({preventScroll:true});if(p&&opt.ch==null&&p.ed===b.ed)previously(p);savePos()})}
 function close(){if(!ST.open)return;savePos();ST.open=false;lsStop();auStop();selHide();noteClose();panClose();hideOv();R.classList.remove('go');D.body.classList.remove('rx-open');setTimeout(function(){R.hidden=true},RM?0:300);try{if(W.bayanSpaceRefresh)bayanSpaceRefresh()}catch(e){}}
 W.BayanReader={open:open,close:close,isOpen:function(){return ST.open}};
 })();

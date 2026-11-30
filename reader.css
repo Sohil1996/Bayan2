@@ -295,3 +295,4 @@ html[dir=rtl] .rx-kick{letter-spacing:0;font-size:13px}
 .rx .rx-tap::before,.rx .rx-tap::after{display:none!important}
 .rx .rx-view{overflow:hidden;contain:paint}
 .rx.rx-scroll .rx-view{overflow-y:auto}
+.rx-smp{display:inline-block;margin:1em auto 0!important;padding:.55em .9em;border-radius:10px;background:var(--chip);border:1px dashed var(--line);font:500 12.5px/1.5 var(--ui)!important;font-style:normal!important;color:var(--mut)!important;max-width:34em}
