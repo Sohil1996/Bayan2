@@ -6878,7 +6878,7 @@ function trA(s){if(Object.prototype.hasOwnProperty.call(AD,s))return AD[s];var m
   if(m=/^You asked: (.+)$/.exec(s))return 'سألتَ: '+t(m[1]);
   if(m=/^(.+) · (.+)$/.exec(s)){var a=trA(m[1]),b=trA(m[2]);if(a!==null||b!==null)return (a===null?m[1]:a)+' · '+(b===null?m[2]:b)}
   return null}
-function arText(n){var v=n.nodeValue;if(!v)return;var k=v.trim();if(!k)return;var r=trA(k);if(r===null||r===k)return;arSet.set(n,v);n.nodeValue=v.replace(k,r)}
+function arText(n){var v=n.nodeValue;if(!v)return;var pe=n.parentNode;if(pe&&pe.closest&&pe.closest('.rx-cols,.rx-clone,.rx-cine,[data-noar]'))return;var k=v.trim();if(!k)return;var r=trA(k);if(r===null||r===k)return;arSet.set(n,v);n.nodeValue=v.replace(k,r)}
 function arEl(e){AT.forEach(function(a){var v=e.getAttribute&&e.getAttribute(a);if(!v)return;var r=trA(v.trim());if(r!==null&&r!==v){var o=arAt.get(e)||{};if(!(a in o))o[a]=v;arAt.set(e,o);e.setAttribute(a,r)}})}
 function arWalk(root){if(root.nodeType===3){if(root.parentNode&&!/^(SCRIPT|STYLE)$/.test(root.parentNode.tagName))arText(root);return}
   if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.tagName))return;arEl(root);root.querySelectorAll('[placeholder],[aria-label],[title],[data-soon]').forEach(arEl);
@@ -8315,7 +8315,7 @@ names();view();decorateW();decorateP();
 
 <script>
 (function(){var st=0,q=[];
- window.bayanReadBook=function(k,o){if(window.BayanReader){BayanReader.open(k,o);return}q.push([k,o]);if(st)return;st=1;var v='11302042',l=document.createElement('link');l.rel='stylesheet';l.href='reader.css?v='+v;document.head.appendChild(l);var sc=document.createElement('script');sc.src='reader.js?v='+v;sc.onload=function(){var go=function(){q.forEach(function(a){BayanReader.open(a[0],a[1])});q=[]};if(l.sheet)go();else l.onload=go};document.head.appendChild(sc)};
+ window.bayanReadBook=function(k,o){if(window.BayanReader){BayanReader.open(k,o);return}q.push([k,o]);if(st)return;st=1;var v='11302125',l=document.createElement('link');l.rel='stylesheet';l.href='reader.css?v='+v;document.head.appendChild(l);var sc=document.createElement('script');sc.src='reader.js?v='+v;sc.onload=function(){var go=function(){q.forEach(function(a){BayanReader.open(a[0],a[1])});q=[]};if(l.sheet)go();else l.onload=go};document.head.appendChild(sc)};
 })();
 </script>
 
