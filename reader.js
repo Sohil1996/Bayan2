@@ -120,7 +120,7 @@ function sampleOf(k){var b=CAT()[k];return b&&b.l==='AR'?'_sample_ar':'_sample_e
 function edsFor(k){var a=['orig'];if(W.__RDATA&&W.__RDATA[k])a.push('ret');a.push('sum');return a}
 function edName(e){return e==='orig'?(ORIG[ST.k]?T('Original text','النص الأصلي'):T('Full book (sample text)','كتاب كامل (نص نموذجي)')):e==='ret'?T(brand()+' retelling','رواية '+brand()):T('Summary edition','نسخة الملخص')}
 function load(k,ed,lang,cb){var key=k+'|'+ed+'|'+lang;if(BOOKS[key]){cb(BOOKS[key]);return}
- if(ed==='orig'){var fk=ORIG[k]?k:sampleOf(k);fetch((CFG.base||'')+'books/'+fk+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var arB=fk==='_sample_ar';var b={k:k,ed:ed,dir:arB?'rtl':'ltr',lang:arB?'ar':'en',src:d.src,trn:d.tr,kind:d.ed,sample:ORIG[k]?null:{t:d.ttl,a:d.au},ch:d.ch.map(function(c){return {t:c.t,s:c.s||'',p:c.p}})};BOOKS[key]=b;cb(b)}).catch(function(){load(k,'sum',lang,cb)});return}
+ if(ed==='orig'){var fk=ORIG[k]?k:sampleOf(k);fetch((CFG.base||'')+'texts/'+fk+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var arB=fk==='_sample_ar';var b={k:k,ed:ed,dir:arB?'rtl':'ltr',lang:arB?'ar':'en',src:d.src,trn:d.tr,kind:d.ed,sample:ORIG[k]?null:{t:d.ttl,a:d.au},ch:d.ch.map(function(c){return {t:c.t,s:c.s||'',p:c.p}})};BOOKS[key]=b;cb(b)}).catch(function(){load(k,'sum',lang,cb)});return}
  if(ed==='ret'){var R0=W.__RDATA[k],ar=lang==='ar';var b={k:k,ed:ed,dir:ar?'rtl':'ltr',lang:lang,kind:'prose',ch:R0.map(function(x){return {t:ar?x[2]:x[0],p:[ar?x[3]:x[1]],alt:{t:ar?x[0]:x[2],p:[ar?x[1]:x[3]]}}})};BOOKS[key]=b;cb(b);return}
  var txt=(W.bayanSummaryText?bayanSummaryText(k):'')||'',ch=[];txt.split(/\n\s*\n/).forEach(function(bl){var ls=bl.split('\n').filter(function(x){return x.trim()});if(!ls.length)return;var head=ls.length>1&&!/^•/.test(ls[0])&&ls[0].length<60?ls.shift():null;if(head||!ch.length)ch.push({t:head||T('Summary','الملخص'),p:[]});ls.forEach(function(l){ch[ch.length-1].p.push(l.replace(/^•\s*/,'• '))})});
  var b2={k:k,ed:'sum',dir:isAr(txt)?'rtl':'ltr',lang:isAr(txt)?'ar':'en',kind:'prose',ch:ch.filter(function(c){return c.p.length})};BOOKS[key]=b2;cb(b2)}
@@ -431,5 +431,5 @@ function open(k,opt){opt=opt||{};if(!CAT()[k])return;if(!R)build();fontsLoad();S
  load(k,ed,lang,function(b){ST.book=b;ST.ed=b.ed;applyS();var ci=opt.ch!=null?opt.ch:(p&&p.ed===b.ed&&p.lang===b.lang?p.ch:0),pi=opt.p!=null?opt.p:(p&&p.ed===b.ed&&p.lang===b.lang?p.p:0);ci=Math.min(ci,b.ch.length-1);goChapter(ci,pi,true);if(opt.flash)flash(pi);
   R.querySelector('.rx-view').focus({preventScroll:true});if(p&&opt.ch==null&&p.ed===b.ed)previously(p);savePos()})}
 function close(){if(!ST.open)return;savePos();ST.open=false;lsStop();auStop();selHide();noteClose();panClose();hideOv();R.classList.remove('go');D.body.classList.remove('rx-open');setTimeout(function(){R.hidden=true},RM?0:300);try{if(W.bayanSpaceRefresh)bayanSpaceRefresh()}catch(e){}}
-W.BayanReader={open:open,close:close,isOpen:function(){return ST.open}};
+W.BayanReader={open:open,close:close,isOpen:function(){return ST.open},state:function(){return ST.open&&ST.k?{k:ST.k,ci:ST.ci||0}:null}};
 })();
