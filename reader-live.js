@@ -63,7 +63,7 @@ function draw(t){if(!WD.ok)return;var x=WD.x,w=WD.w,h=WD.h,P=presetFor(),dk=dark
  if(night>0){var sr=hash(ST.k||'b');for(var i=0;i<(MOB()?40:90);i++){sr=(sr*16807)%2147483647;var sx=(sr%10000)/10000*w;sr=(sr*16807)%2147483647;var sy=(sr%10000)/10000*h*.6;var tw=.5+.5*Math.sin(t*1.2+i);x.fillStyle=dk?'rgba(255,255,255,'+(night*(.25+.45*tw)*(1-gloom*3)).toFixed(3)+')':'rgba(90,100,140,'+(night*.22*tw).toFixed(3)+')';x.fillRect(sx,sy,i%7?1:1.6,i%7?1:1.6)}}
  // sun or moon: high in the outer corner, never behind the text column
  var sunK=P.sun*(1-WX.storm*.8)*(1-WX.rain*.6),ang=(night>0?(td-.6)/.4:td/.6),bx=(rtl?.12:.88)*w+(rtl?1:-1)*Math.sin(ang*Math.PI)*w*.04,by=h*(.2-Math.sin(clamp(ang,0,1)*Math.PI)*.09);
- if(sunK>.05){var moon=night>.5,R0=Math.min(w,h)*(MOB()?.06:.045),sc=moon?(dk?[236,236,255]:[150,160,200]):(td<.12||td>.45?(dk?[255,190,130]:[240,150,100]):(dk?[255,236,190]:[255,214,140]));
+ if(false&&sunK>.05){var moon=night>.5,R0=Math.min(w,h)*(MOB()?.06:.045),sc=moon?(dk?[236,236,255]:[150,160,200]):(td<.12||td>.45?(dk?[255,190,130]:[240,150,100]):(dk?[255,236,190]:[255,214,140]));
   var halo=x.createRadialGradient(bx,by,0,bx,by,R0*7);halo.addColorStop(0,rgb(sc,(moon?.22:.35)*sunK));halo.addColorStop(1,rgb(sc,0));x.fillStyle=halo;x.fillRect(bx-R0*7,by-R0*7,R0*14,R0*14);
   x.fillStyle=rgb(sc,(dk?.9:.75)*sunK);x.beginPath();x.arc(bx,by,R0,0,7);x.fill();
   if(moon){x.fillStyle=rgb(cols[0],.92*sunK);x.beginPath();x.arc(bx+R0*.42*(rtl?-1:1),by-R0*.18,R0*.9,0,7);x.fill()}}
