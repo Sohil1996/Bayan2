@@ -688,3 +688,14 @@ html[dir=rtl] .rx-bmi{padding:10px 12px 10px 40px}
 .rx-vtools .rx-pt{width:40px;height:40px;background:var(--pg);border-color:var(--pgb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .rx.rx-closed .rx-vtools{opacity:0;pointer-events:none}
 @media (max-width:1099px){.rx-vtools{display:none}}
+/* notes & highlights list */
+.rx-ntf{display:flex;gap:6px;margin:0 0 12px}
+.rx-ntf button{flex:1;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--mut);font:600 12.5px var(--ui);cursor:pointer}
+.rx-ntf button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.rx-ntf button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rx-nti{border-inline-start:4px solid var(--hl1)}
+.rx-nti.c2{border-inline-start-color:var(--hl2)}.rx-nti.c3{border-inline-start-color:var(--hl3)}.rx-nti.c4{border-inline-start-color:var(--hl4)}
+.rx-nti .rx-bmp{flex-wrap:wrap;gap:4px 10px}
+.rx-ntq{font:14px/1.45 var(--rx-ff,Georgia);color:var(--fg);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rx-ntn{display:flex;gap:6px;align-items:flex-start;margin-top:2px;font:italic 13px/1.45 var(--ui);color:var(--mut)}
+.rx-ntn svg{flex:none;margin-top:3px;color:var(--acc)}
