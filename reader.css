@@ -836,3 +836,5 @@ html[dir=rtl] .rx-scrubtip{left:auto;right:clamp(60px,var(--p),calc(100% - 60px)
 @media (max-width:700px){.rx .rx-top .rx-chbtn{height:34px;width:34px;padding:0;justify-content:center}}
 .rx .rx-top .rx-fs .rx-pt{align-items:center;direction:ltr}
 .rx-pt .pm{position:relative;top:-1px}
+/* the chapters drawer on tablets and phones opens whatever the desktop chapters setting is */
+@media (max-width:1099px){.rx.side-open .rx-side,.rx.rx-fm.side-open .rx-side,.rx.rx-two.side-open .rx-side{opacity:1;visibility:visible;pointer-events:auto;transform:none}}
