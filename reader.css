@@ -773,3 +773,32 @@ html[dir=rtl] .rx-scrubtip{left:auto;right:clamp(60px,var(--p),calc(100% - 60px)
 .rx.rx-two .rx-side{opacity:0;visibility:hidden;pointer-events:none}
 @media (min-width:1100px){.rx.rx-two .rx-stage{margin-inline-start:0}}
 .rx.rx-closed.rx-entering .rx-side,.rx.rx-closed.rx-entering .rx-sheet,.rx.rx-closed.rx-entering .rx-view,.rx.rx-closed.rx-entering .rx-phd,.rx.rx-closed.rx-entering .rx-pft{animation:none}
+/* (Dec 6, later) pages fit the screen height: no scrolling */
+.rx .rx-stage{overflow:hidden}
+/* round glass buttons in the top bar: bookmark */
+.rx .rx-ribbon.rx-bmcirc{position:static;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--pgb);background:var(--pg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--fg);opacity:1;transform:none;z-index:auto;margin-inline-start:8px;transition:background .2s,color .2s}
+.rx .rx-ribbon.rx-bmcirc svg{filter:none;fill:none;stroke:none}
+.rx .rx-ribbon.rx-bmcirc:hover{background:color-mix(in srgb,var(--fg) 12%,var(--pg));transform:none}
+.rx .rx-ribbon.rx-bmcirc.on{color:var(--acc);--bmf:var(--acc);transform:none}
+.rx.rx-hide .rx-ribbon.rx-bmcirc:not(.on){opacity:1}
+.rx.rx-closed .rx-ribbon.rx-bmcirc{opacity:0;pointer-events:none}
+@media (max-width:700px){.rx .rx-ribbon.rx-bmcirc{width:36px;height:36px;margin-inline-start:4px}}
+/* one "…" button for bookmarks and notes */
+.rx .rx-bmsb{display:none}
+.rx-more2[aria-expanded="true"]{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.rx-mmenu{position:fixed;z-index:41;padding:6px;border-radius:16px;background:var(--pg);border:1px solid var(--pgb);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:rxPop .16s ease-out}
+.rx[data-theme="night"] .rx-mmenu{background:rgba(16,19,31,.88)}
+.rx[data-theme="day"] .rx-mmenu{background:rgba(255,255,255,.92);box-shadow:0 20px 50px rgba(30,35,60,.18)}
+.rx-mmenu[hidden]{display:none}
+.rx-mmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--fg);font:500 14px var(--ui);text-align:start;cursor:pointer}
+.rx-mmenu button:hover,.rx-mmenu button:focus-visible{background:var(--chip);outline:none}
+.rx-mmenu button:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.rx-mmenu button svg{color:var(--acc);flex:none}
+.rx-mmenu button span{flex:1}
+.rx-mmenu em{font:600 12px var(--ui);font-style:normal;color:var(--mut);background:var(--chip);border-radius:999px;padding:2px 8px}
+@media (prefers-reduced-motion:reduce){.rx-mmenu{animation:none}}
+/* two pages fit again on ordinary screens; chapters stay where the reader put them */
+.rx.rx-two{--side:340px}
+.rx.rx-two.rx-fm{--side:0px}
+.rx.rx-two:not(.rx-fm) .rx-side{opacity:1;visibility:visible;pointer-events:auto}
+@media (min-width:1100px){.rx.rx-two:not(.rx-fm) .rx-stage{margin-inline-start:calc(var(--side) + 28px)}}
