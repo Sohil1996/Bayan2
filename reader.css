@@ -741,3 +741,35 @@ html[dir=rtl] .rx-bmi{padding:10px 12px 10px 40px}
 html[dir=rtl] .rx.rx-entering .rx-side{animation-name:rxSideInR}
 @keyframes rxSideInR{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rx.rx-entering .rx-sheet,.rx.rx-entering .rx-view,.rx.rx-entering .rx-phd,.rx.rx-entering .rx-pft,.rx.rx-entering .rx-side{animation:none}.rx-intro.gone .rx-bk3{transform:none;filter:none}}
+/* real A4 pages: the stage scrolls when the page is taller than the screen */
+.rx .rx-stage{overflow:auto;align-items:flex-start;box-sizing:border-box;scrollbar-width:thin;overscroll-behavior:contain}
+.rx .rx-view{margin-block:auto;flex:none}
+.rx .rx-tap{position:fixed!important;top:64px;bottom:0;height:auto}
+/* simple page control */
+.rx-pft{gap:14px}
+.rx-pft .rx-pbtn{width:40px;height:40px;padding:0;justify-content:center;flex:none}
+.rx-pmid{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rx-pno{font:500 13.5px var(--ui);color:var(--fg)}
+.rx-scrub{-webkit-appearance:none;appearance:none;width:100%;max-width:420px;height:18px;margin:0;background:transparent;cursor:pointer;--v:0%}
+.rx-scrub::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--v),var(--line) var(--v))}
+.rx-scrub::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}
+.rx-scrub::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc)}
+.rx-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--acc);border:2px solid var(--leaf);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.rx-scrub::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--leaf)}
+html[dir=rtl] .rx-scrub::-webkit-slider-runnable-track{background:linear-gradient(270deg,var(--acc) var(--v),var(--line) var(--v))}
+.rx-scrub:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.rx-scrubtip{position:absolute;bottom:calc(100% + 6px);left:clamp(60px,var(--p),calc(100% - 60px));transform:translateX(-50%);max-width:260px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font:600 12px var(--ui);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(0,0,0,.25);pointer-events:none}
+html[dir=rtl] .rx-scrubtip{left:auto;right:clamp(60px,var(--p),calc(100% - 60px));transform:translateX(50%)}
+.rx-scrubtip[hidden]{display:none}
+@media (max-width:700px){.rx-scrub{max-width:none}}
+/* the closed book sits in the middle of the screen; its title sits under it */
+.rx-intro{flex-direction:column;gap:26px}
+.rx-intro-tx{align-items:center;text-align:center;max-width:420px}
+.rx-bk3{--bh:min(54vh,500px)}
+.rx-intro-tx b{font-size:clamp(24px,2.6vw,32px)}
+.rx-intro-tx span{margin-bottom:8px}
+/* two real pages need the whole width: the chapters step aside */
+.rx.rx-two{--side:0px}
+.rx.rx-two .rx-side{opacity:0;visibility:hidden;pointer-events:none}
+@media (min-width:1100px){.rx.rx-two .rx-stage{margin-inline-start:0}}
+.rx.rx-closed.rx-entering .rx-side,.rx.rx-closed.rx-entering .rx-sheet,.rx.rx-closed.rx-entering .rx-view,.rx.rx-closed.rx-entering .rx-phd,.rx.rx-closed.rx-entering .rx-pft{animation:none}
