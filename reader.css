@@ -802,3 +802,37 @@ html[dir=rtl] .rx-scrubtip{left:auto;right:clamp(60px,var(--p),calc(100% - 60px)
 .rx.rx-two.rx-fm{--side:0px}
 .rx.rx-two:not(.rx-fm) .rx-side{opacity:1;visibility:visible;pointer-events:auto}
 @media (min-width:1100px){.rx.rx-two:not(.rx-fm) .rx-stage{margin-inline-start:calc(var(--side) + 28px)}}
+/* (Dec 6, 20:40) every control sits in the top bar, evenly spaced round glass buttons */
+.rx .rx-top{gap:8px}
+.rx .rx-top .rx-ptools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.rx .rx-top .rx-vtools{margin-inline-start:0;gap:8px}
+.rx .rx-top .rx-chbtn{margin-inline-start:0}
+.rx .rx-ribbon.rx-bmcirc{margin-inline-start:0}
+.rx .rx-top .rx-pt{width:40px;height:40px;border-radius:50%;background:var(--pg);border:1px solid var(--pgb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--fg)}
+.rx .rx-top .rx-pt:hover{background:color-mix(in srgb,var(--fg) 12%,var(--pg))}
+.rx .rx-top .rx-bmsb{display:grid}
+.rx .rx-more2,.rx .rx-mmenu{display:none!important}
+.rx .rx-top .rx-fs{display:flex;align-items:center;height:40px;border-radius:999px;background:var(--pg);border:1px solid var(--pgb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:0 2px}
+.rx .rx-top .rx-fs .rx-pt{width:46px;height:36px;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:999px;display:flex;align-items:baseline;justify-content:center;gap:1px}
+.rx .rx-top .rx-fs .rx-pt:hover{background:var(--chip)}
+.rx-fsd{display:block;width:1px;height:20px;background:var(--line);flex:none}
+.rx-pt .pm{font:700 13px var(--ui);line-height:1}
+.rx-pt .a1{font:600 13px Georgia,serif}.rx-pt .a2{font:600 17px Georgia,serif}
+.rx-bmn{top:-3px;inset-inline-end:-3px}
+/* the panel header is just the chapter */
+.rx-phd,html[dir=rtl] .rx-phd{grid-template-columns:1fr;padding:0 48px}
+.rx-pht{grid-column:1;justify-self:center;max-width:100%}
+@media (max-width:700px){
+ .rx .rx-top{gap:4px}
+ .rx .rx-top .rx-ptools{gap:4px}
+ .rx .rx-top .rx-pt,.rx .rx-ribbon.rx-bmcirc{width:34px;height:34px}
+ .rx .rx-top .rx-fs{height:34px}
+ .rx .rx-top .rx-fs .rx-pt{width:36px;height:30px}
+ .rx-pt .a2{font-size:15px}
+ .rx-phd,html[dir=rtl] .rx-phd{padding:0 16px}
+ .rx-pht{justify-self:start}
+}
+.rx .rx-top .rx-chbtn{height:40px}
+@media (max-width:700px){.rx .rx-top .rx-chbtn{height:34px;width:34px;padding:0;justify-content:center}}
+.rx .rx-top .rx-fs .rx-pt{align-items:center;direction:ltr}
+.rx-pt .pm{position:relative;top:-1px}
