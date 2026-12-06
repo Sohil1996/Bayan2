@@ -251,7 +251,7 @@ function act(a,b,e){bars(true);
  if(a==='listen')return LS.on?lsPause():lsStart();if(a==='lpp')return LS.speaking?lsPause():lsResume();if(a==='lstop')return lsStop();if(a==='lnext')return lsSkip(1);if(a==='lprev')return lsSkip(-1);if(a==='lrate'){S.rate=S.rate>=1.25?.8:S.rate<1?1:1.25;saveS();R.querySelector('.rx-rate').textContent=(S.rate===.8?'0.8':S.rate===1.25?'1.25':'1')+'×';if(LS.on){var i=LS.i;lsStop(true);lsPlayFrom(i)}return}
  if(a==='go'){panClose();var ci=+b.dataset.ch,pi=+(b.dataset.p||0);if(b.dataset.ed&&b.dataset.ed!==ST.ed)return switchEd(b.dataset.ed,b.dataset.lang,ci,pi);goChapter(ci,pi);flash(pi);return}
  if(a==='set')return setOpt(b.dataset.k,b.dataset.v);
- if(a==='hlc')return selHL(+b.dataset.c);if(a==='sexp')return selAsk('explain');if(a==='str')return selAsk('tr');if(a==='swho')return selAsk('who');if(a==='schar')return selAsk('char');if(a==='squote')return selQuote();if(a==='scopy')return selCopy();
+ if(a==='hlc')return selHL(+b.dataset.c);if(a==='snote')return selNote();if(a==='sexp')return selAsk('explain');if(a==='str')return selAsk('tr');if(a==='swho')return selAsk('who');if(a==='schar')return selAsk('char');if(a==='squote')return selQuote();if(a==='scopy')return selCopy();
  if(a==='nclose')return noteClose();if(a==='nchat')return chatWith(b.dataset.q);if(a==='talk')return talkTo(b.dataset.n);
  if(a==='hdel')return hlDelete(b.dataset.h);if(a==='hsave')return hlSaveNote(b.dataset.h);if(a==='hquote')return quoteCard(b.dataset.t);
  if(a==='bmdel'){var bm=bmAll().filter(function(x){return x.id!==b.dataset.id});sv('bayan-rx-bm',bm);panOpen('toc','bm');meta();return}
@@ -322,7 +322,7 @@ function selInfo(){var s=W.getSelection();if(!s||s.isCollapsed||!s.rangeCount)re
 function firstText(node,o){var c=node.childNodes[o]||node;var w=D.createTreeWalker(c,NodeFilter.SHOW_TEXT);return w.nextNode()||c}
 function selCheck(){if(!ST.open)return;var si=selInfo();if(!si){selHide();return}ST.sel=si;var B=R.querySelector('.rx-sel');
  B.innerHTML='<div class="rx-sc">'+[1,2,3,4].map(function(c){return '<button type="button" class="rx-dot c'+c+'" data-a="hlc" data-c="'+c+'" aria-label="'+T('Highlight','تظليل')+' '+N(c)+'"></button>'}).join('')+'</div><span class="rx-div"></span>'+
- [['sexp',IC.explain,T('Explain','اشرح')],['str',IC.tr,T('Translate','ترجم')],['swho',IC.who,T('Who is this?','من هذا؟')],['schar',IC.chat,T('Ask the character','اسأل الشخصية')],['squote',IC.quote,T('Quote card','بطاقة اقتباس')],['scopy',IC.copy,T('Copy','نسخ')]].map(function(x){return '<button type="button" class="rx-sb" data-a="'+x[0]+'">'+x[1]+'<span>'+x[2]+'</span></button>'}).join('');
+ [['snote',IC.note,T('Note','ملاحظة')],['scopy',IC.copy,T('Copy','نسخ')]].map(function(x){return '<button type="button" class="rx-sb" data-a="'+x[0]+'">'+x[1]+'<span>'+x[2]+'</span></button>'}).join('');
  B.hidden=false;var mob=innerWidth<700;if(!mob){var r=si.rect,bw=B.offsetWidth,x=Math.max(12,Math.min(innerWidth-bw-12,r.left+r.width/2-bw/2)),y=r.top-B.offsetHeight-12;if(y<70)y=r.bottom+12;B.style.left=x+'px';B.style.top=y+'px'}else{B.style.left='';B.style.top=''}B.classList.add('go');bars(true)}
 function selHide(){var B=R&&R.querySelector('.rx-sel');if(B&&!B.hidden){B.hidden=true;B.classList.remove('go')}}
 function selClear(){try{W.getSelection().removeAllRanges()}catch(e){}selHide()}
@@ -332,8 +332,8 @@ function rerenderKeep(){var pg=ST.page,pi=ST.pi,st=R.querySelector('.rx-view').s
 function selHL(c){var si=ST.sel;if(!si)return;hlAdd(si,c);selClear();rerenderKeep();toast(T('Highlighted · saved to My Library','تم التظليل · حُفظ في مكتبتي'))}
 function selNote(){var si=ST.sel;if(!si)return;var h=hlAdd(si,1,'');selClear();rerenderKeep();hlOpen(h.id,true)}
 function selCopy(){var si=ST.sel;if(!si)return;try{navigator.clipboard.writeText('“'+si.tx+'” — '+bookTitle(ST.k))}catch(e){}selClear();toast(T('Copied','تم النسخ'))}
-function hlOpen(id,edit){var h=hlAll().filter(function(x){return x.id===id})[0];if(!h)return;noteShow(T('Your highlight','تظليلك'),'<blockquote dir="auto" class="c'+h.c+'">'+esc(h.tx)+'</blockquote>',
- '<button type="button" class="rx-btn2" data-a="hquote" data-t="'+esc(h.tx)+'">'+IC.quote+'<span>'+T('Quote card','بطاقة اقتباس')+'</span></button><button type="button" class="rx-lnk" data-a="hdel" data-h="'+h.id+'">'+IC.trash+'<span>'+T('Remove','إزالة')+'</span></button>',h.p);
+function hlOpen(id,edit){var h=hlAll().filter(function(x){return x.id===id})[0];if(!h)return;noteShow(T('Your highlight','تظليلك'),'<blockquote dir="auto" class="c'+h.c+'">'+esc(h.tx)+'</blockquote><label class="rx-nl"><span>'+T('Note','ملاحظة')+'</span><textarea dir="auto" class="rx-nt" rows="3" placeholder="'+T('Write a thought…','اكتب فكرة…')+'">'+esc(h.n||'')+'</textarea></label>',
+ '<button type="button" class="rx-btn" data-a="hsave" data-h="'+h.id+'">'+T('Save note','احفظ الملاحظة')+'</button><button type="button" class="rx-lnk" data-a="hdel" data-h="'+h.id+'">'+IC.trash+'<span>'+T('Remove','إزالة')+'</span></button>',h.p);
  if(edit){var ta=R.querySelector('.rx-nt');if(ta)ta.focus()}}
 function hlSaveNote(id){var ta=R.querySelector('.rx-nt'),all=hlAll();all.forEach(function(x){if(x.id===id)x.n=ta?ta.value.trim():''});sv('bayan-rx-hl',all);noteClose();rerenderKeep();toast(T('Note saved','حُفظت الملاحظة'))}
 function hlDelete(id){sv('bayan-rx-hl',hlAll().filter(function(x){return x.id!==id}));noteClose();rerenderKeep();if(!R.querySelector('.rx-pan').hidden&&R.dataset.pan==='toc')panOpen('toc','nt');toast(T('Removed','أُزيل'))}
