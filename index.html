@@ -5097,6 +5097,65 @@ window.chIsReal=function(n){return !!R[n]};
 window.chAbout=function(n){return A[n]||''};
 window.chReal=function(n){var q=document.getElementById('cvQ'),f=document.getElementById('cvForm');if(!q||!f)return;q.value=(document.documentElement.dir==='rtl'?'حدّثني عن ':'Tell me about ')+n;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))};
 })();</script>
+
+<style>
+/* My Library · reading cards (lib4) */
+.rxl-card{padding:0;gap:0;cursor:default;align-items:stretch}
+.rxl-main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:14px;border:0;background:none;color:inherit;text-align:start;font:inherit;cursor:pointer;border-radius:18px}
+.rxl-main:focus-visible,.rxl-nb:focus-visible{outline:2px solid #EFC983;outline-offset:-2px}
+.rxl-b{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.rxl-b b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rxl-cvw{position:relative;flex:none;display:block}
+.rxl-ok{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#6FCF97;color:#0B1A12;box-shadow:0 0 0 2px #0D0F18}
+.rxl-fin{align-self:flex-start;font:600 11.5px var(--sans,inherit);color:#6FCF97;background:rgba(111,207,151,.14);border-radius:999px;padding:2px 8px}
+.rxl-card.done .rxl-bar i{background:#6FCF97}
+.rxl-nb{position:relative;flex:none;align-self:center;margin-inline-end:14px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.rxl-nb:hover{background:rgba(239,201,131,.14);border-color:rgba(239,201,131,.5)}
+.rxl-nb em{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#EFC983;color:#121520;font:700 10.5px/18px var(--sans,inherit);font-style:normal;text-align:center}
+html[data-bayan="light"] .rxl-nb{border-color:rgba(18,21,32,.14);background:rgba(18,21,32,.04)}
+html[data-bayan="light"] .rxl-ok{box-shadow:0 0 0 2px #fff;background:#2E9E5B;color:#fff}
+html[data-bayan="light"] .rxl-fin{color:#1F7A45;background:rgba(46,158,91,.12)}
+html[data-bayan="light"] .rxl-card.done .rxl-bar i{background:#2E9E5B}
+/* notes & highlights dialog */
+.rxl-lock,.rxl-lock body{overflow:hidden}
+.rxl-dlg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:20px}
+.rxl-dlg[hidden]{display:none}
+.rxl-sc{position:absolute;inset:0;background:rgba(5,7,12,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.rxl-box{position:relative;width:min(520px,100%);max-height:min(680px,calc(100vh - 40px));overflow:auto;overscroll-behavior:contain;border-radius:22px;padding:0 18px 18px;background:rgba(16,19,31,.9);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);box-shadow:0 30px 80px rgba(0,0,0,.5);color:#EDE8DE;animation:rxlIn .2s ease-out}
+@keyframes rxlIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.rxl-h{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -18px 12px;padding:16px 18px 12px;background:inherit;border-bottom:1px solid rgba(255,255,255,.1)}
+.rxl-h img{width:38px;height:54px;object-fit:cover;border-radius:5px;flex:none}
+.rxl-h div{flex:1;min-width:0}
+.rxl-h h2{margin:0;font:400 21px/1.2 'Literata',Georgia,serif}
+.rxl-h span{display:block;font:500 13px var(--sans,inherit);color:rgba(237,232,222,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rxl-x{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.rxl-f{display:flex;gap:6px;margin-bottom:12px}
+.rxl-f button{flex:1;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:rgba(237,232,222,.75);font:600 13px var(--sans,inherit);cursor:pointer}
+.rxl-f button[aria-pressed=true]{background:#EFC983;border-color:#EFC983;color:#121520}
+.rxl-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rxl-i{display:flex;flex-direction:column;gap:4px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);border-inline-start:4px solid #F0C85A;background:rgba(255,255,255,.04);color:inherit;text-align:start;cursor:pointer;transition:background .2s}
+.rxl-i.c2{border-inline-start-color:#78C896}.rxl-i.c3{border-inline-start-color:#6EAAF0}.rxl-i.c4{border-inline-start-color:#E6789A}
+.rxl-i:hover{background:rgba(255,255,255,.08)}
+.rxl-i small{font:600 12px var(--sans,inherit);color:#EFC983}
+.rxl-i q{font:15px/1.5 'Literata',Georgia,serif;quotes:"“" "”"}
+.rxl-i em{font:italic 13.5px/1.45 var(--sans,inherit);color:rgba(237,232,222,.7)}
+.rxl-none{margin:8px 2px;font:14px/1.5 var(--sans,inherit);color:rgba(237,232,222,.65)}
+.rxl-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 10px 8px}
+.rxl-empty i{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(239,201,131,.12);color:#EFC983;margin-bottom:4px}
+.rxl-empty b{font:600 16px var(--sans,inherit)}
+.rxl-empty p{margin:0 0 8px;max-width:340px;font:14px/1.5 var(--sans,inherit);color:rgba(237,232,222,.65)}
+.rxl-cta{height:42px;padding:0 20px;border-radius:999px;border:0;background:linear-gradient(135deg,#F2D59E,#E3B566);color:#121520;font:600 14px var(--sans,inherit);cursor:pointer}
+.rxl-x:focus-visible,.rxl-f button:focus-visible,.rxl-i:focus-visible,.rxl-cta:focus-visible{outline:2px solid #EFC983;outline-offset:2px}
+html[data-bayan="light"] .rxl-box{background:rgba(255,255,255,.95);border-color:rgba(18,21,32,.1);color:#121520;box-shadow:0 30px 80px rgba(30,35,60,.2)}
+html[data-bayan="light"] .rxl-h{border-bottom-color:rgba(18,21,32,.1)}
+html[data-bayan="light"] .rxl-h span,html[data-bayan="light"] .rxl-none,html[data-bayan="light"] .rxl-empty p,html[data-bayan="light"] .rxl-i em{color:rgba(18,21,32,.62)}
+html[data-bayan="light"] .rxl-x,html[data-bayan="light"] .rxl-f button,html[data-bayan="light"] .rxl-i{border-color:rgba(18,21,32,.12);background:rgba(18,21,32,.03);color:#121520}
+html[data-bayan="light"] .rxl-f button[aria-pressed=true]{background:#1E294B;border-color:#1E294B;color:#fff}
+html[data-bayan="light"] .rxl-i small{color:#7A5A1E}
+html[data-bayan="light"] .rxl-empty i{background:rgba(122,90,30,.1);color:#7A5A1E}
+@media (max-width:640px){.rxl-dlg{place-items:end stretch;padding:0}.rxl-box{width:100%;max-height:85vh;border-radius:22px 22px 0 0}}
+@media (prefers-reduced-motion:reduce){.rxl-box{animation:none}}
+</style>
 </head>
 <body>
 
@@ -6866,7 +6925,7 @@ AD['Show all']='عرض الكل';AD['Show less']='عرض أقل';AD['Duo convers
 (function(){var X={"View all":"عرض الكل","My Library":"مكتبتي","Your Personal Library":"مكتبتك الشخصية","All your saved books, conversations, and character encounters in one place.":"كل كتبك ومحادثاتك ولقاءاتك مع الشخصيات في مكان واحد.","Every conversation you\u2019ve had with Bayan, newest first.":"كل محادثاتك مع بيان، الأحدث أولًا.","Your conversations with the characters of your books.":"حواراتك مع شخصيات كتبك.","Summaries you added from your chats, ready to read or listen to.":"الملخصات التي أضفتها من محادثاتك، جاهزة للقراءة أو الاستماع.","Books you saved to your favorites.":"الكتب التي حفظتها في مفضلتك.","Favorite Books":"الكتب المفضلة","Character Encounters":"لقاءات الشخصيات","conversation":"محادثة","conversations":"محادثات","encounter":"لقاء","encounters":"لقاءات","summary":"ملخص","summaries":"ملخصات","book":"كتاب","books":"كتب","Search conversations\u2026":"ابحث في المحادثات…","Search encounters\u2026":"ابحث في اللقاءات…","Search summaries\u2026":"ابحث في الملخصات…","Search books\u2026":"ابحث في الكتب…","Pages":"الصفحات","Showing ":"عرض "," of ":" من ","Previous page":"الصفحة السابقة","Next page":"الصفحة التالية","Previous":"السابق","Next":"التالي","Page ":"الصفحة "};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
 (function(){var X={"No summary yet. Ask Bayan to summarize this book, then tap “Add to my library”.": "لا يوجد ملخص بعد. اطلب من بيان تلخيص هذا الكتاب، ثم اضغط «أضف إلى مكتبتي».", "Book summarized": "تم تلخيص الكتاب", "Summary added to your library": "أُضيف الملخص إلى مكتبتك", "Summary removed from your library": "أُزيل الملخص من مكتبتك"};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
 (function(){var X={"Book Summary": "ملخص الكتاب", "Listen": "استمع", "Ask Bayan about this book": "اسأل بيان عن هذا الكتاب", "Ask Bayan": "اسأل بيان", "Remove from my library": "إزالة من مكتبتي", "Read summary": "اقرأ الملخص"};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
-(function(){var X={"Read the book": "اقرأ الكتاب", "Continue reading": "تابع القراءة", "Reading progress": "تقدّم القراءة", "Highlights": "التظليلات", "Lines you highlighted while reading.": "الأسطر التي ظلّلتها أثناء القراءة.", "Books you’re reading, with your progress. Pick one up right where you stopped.": "الكتب التي تقرؤها وتقدّمك فيها. تابع من حيث توقفت.", "Page": "صفحة", "of": "من", "Finished": "انتهيت", "Start reading any book from its page and your progress will appear here.": "ابدأ قراءة أي كتاب من صفحته وسيظهر تقدّمك هنا.", "Continue": "تابع", "Highlights & notes": "التظليلات والملاحظات", "Books you’re reading, where you left off.": "الكتب التي تقرؤها، من حيث توقفت.", "Lines you highlighted and the thoughts you saved while reading.": "السطور التي ظلّلتها والأفكار التي حفظتها أثناء القراءة.", "highlight": "تظليل", "highlights": "تظليلات", "Thought": "تأمّل", "Today": "اليوم", "Yesterday": "أمس", "Open any book and tap Read & Reflect to start reading.": "افتح أي كتاب واضغط «اقرأ وتأمّل» لتبدأ القراءة.", "Select words while reading to highlight them or add a note.": "حدّد كلمات أثناء القراءة لتظليلها أو إضافة ملاحظة."};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
+(function(){var X={"Read the book": "اقرأ الكتاب", "Continue reading": "تابع القراءة", "Reading progress": "تقدّم القراءة", "Highlights": "التظليلات", "Lines you highlighted while reading.": "الأسطر التي ظلّلتها أثناء القراءة.", "Books you’re reading, with your progress. Pick one up right where you stopped.": "الكتب التي تقرؤها وتقدّمك فيها. تابع من حيث توقفت.", "Page": "صفحة", "of": "من", "Finished": "انتهيت", "Read again": "اقرأ مرة أخرى", "Notes & highlights": "الملاحظات والتظليلات", "Start reading any book from its page and your progress will appear here.": "ابدأ قراءة أي كتاب من صفحته وسيظهر تقدّمك هنا.", "Continue": "تابع", "Highlights & notes": "التظليلات والملاحظات", "Books you’re reading, where you left off.": "الكتب التي تقرؤها، من حيث توقفت.", "Lines you highlighted and the thoughts you saved while reading.": "السطور التي ظلّلتها والأفكار التي حفظتها أثناء القراءة.", "highlight": "تظليل", "highlights": "تظليلات", "Thought": "تأمّل", "Today": "اليوم", "Yesterday": "أمس", "Open any book and tap Read & Reflect to start reading.": "افتح أي كتاب واضغط «اقرأ وتأمّل» لتبدأ القراءة.", "Select words while reading to highlight them or add a note.": "حدّد كلمات أثناء القراءة لتظليلها أو إضافة ملاحظة."};for(var k in X)if(!Object.prototype.hasOwnProperty.call(AD,k))AD[k]=X[k]})();
 function trA(s){if(Object.prototype.hasOwnProperty.call(AD,s))return AD[s];var m;
   var t=function(x){var r=trA(x);return r===null?x:r};
   if(m=/^Character from (.+)$/.exec(s))return 'شخصية من '+t(m[1]);
@@ -7088,7 +7147,9 @@ function secEmpty(msg,cta){return '<div class="sp-se"><p>'+tr(msg)+'</p>'+(cta?'
 function mt(q,arr){return !sq||arr.join(' ').toLowerCase().indexOf(sq)>-1}
 function rxList(){try{var p=JSON.parse(localStorage.getItem('bayan-rx-pos'))||{};return Object.keys(p).filter(function(k){return CAT[k]}).map(function(k){var o=p[k];o.k=k;return o}).sort(function(a,b){return b.t-a.t})}catch(e){return []}}
 function rxHl(){try{return (JSON.parse(localStorage.getItem('bayan-rx-hl'))||[]).sort(function(a,b){return b.t-a.t})}catch(e){return []}}
-function readCard(o){var b=CAT[o.k],ar=AR,pct=Math.max(0,Math.min(100,o.pct||0));return '<div class="sp-rc" data-rx="'+o.k+'" role="button" tabindex="0" aria-label="'+esc(tr('Continue reading')+': '+(window.chART?chART(o.k,b.t):b.t))+'"><img class="rxl-cv" src="'+cover(o.k)+'" alt=""><div class="rxl-b"><b dir="auto">'+esc(window.chART?chART(o.k,b.t):b.t)+'</b><small dir="auto">'+esc(window.chAUT?chAUT(b.a):b.a)+'</small><span class="rxl-ch" dir="auto">'+esc(o.cht||'')+'</span><span class="rxl-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span><span class="rxl-p">'+(pct>=100?tr('Finished'):(o.pg?tr('Page')+' '+spNum(o.pg)+' '+tr('of')+' '+spNum(o.pgt)+' · ':'')+spNum(pct)+'%')+' · '+esc(rel(o.t))+'</span></div><button type="button" class="rxl-go" data-rx="'+o.k+'">'+tr('Continue')+'</button></div>'}
+/*lib4*/function readCard(o){var b=CAT[o.k],pct=Math.max(0,Math.min(100,o.pct||0)),done=pct>=100,tt=window.chART?chART(o.k,b.t):b.t,n=rxHl().filter(function(x){return x.k===o.k&&x.kind!=='th'}).length,nn=rxHl().filter(function(x){return x.k===o.k&&x.kind!=='th'&&x.n}).length;
+ return '<div class="sp-rc rxl-card'+(done?' done':'')+'"><button type="button" class="rxl-main" data-rx="'+o.k+'" aria-label="'+esc((done?tr('Read again'):tr('Continue reading'))+': '+tt+', '+(done?tr('Finished'):spNum(pct)+'%'))+'"><span class="rxl-cvw"><img class="rxl-cv" src="'+cover(o.k)+'" alt="">'+(done?'<i class="rxl-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>':'')+'</span><span class="rxl-b"><b dir="auto">'+esc(tt)+'</b><small dir="auto">'+esc(window.chAUT?chAUT(b.a):b.a)+'</small>'+(done?'<span class="rxl-fin">'+tr('Finished')+'</span>':'<span class="rxl-ch" dir="auto">'+esc(o.cht||'')+'</span>')+'<span class="rxl-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span><span class="rxl-p">'+(done?tr('Read again'):(o.pg?tr('Page')+' '+spNum(o.pg)+' '+tr('of')+' '+spNum(o.pgt)+' · ':'')+spNum(pct)+'%')+' · '+esc(rel(o.t))+'</span></span></button>'+
+ '<button type="button" class="rxl-nb" data-rxn="'+o.k+'" aria-haspopup="dialog" aria-label="'+esc(tr('Notes & highlights')+': '+tt+' ('+spNum(n)+')')+'" title="'+esc(tr('Notes & highlights'))+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10l-5 5H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M15 20v-4a1 1 0 0 1 1-1h4M8 9h8M8 12.500h5"/></svg>'+(n?'<em>'+spNum(n)+'</em>':'')+'</button></div>'}
 function hlCard(x){var b=CAT[x.k];return '<div class="sp-hc c'+(x.c||1)+'" data-rxh="'+x.id+'" role="button" tabindex="0"><span class="sp-hq" dir="auto">'+(x.kind==='th'?esc(x.n):'“'+esc(x.tx)+'”')+'</span>'+(x.kind!=='th'&&x.n?'<em dir="auto">'+esc(x.n)+'</em>':'')+'<small dir="auto"><img src="'+cover(x.k)+'" alt="">'+esc(window.chART?chART(x.k,b.t):b.t)+(x.cht?' · '+esc(x.cht):'')+(x.kind==='th'?' · '+tr('Thought'):'')+'</small></div>'}
 function rel(t){var d=Math.floor((Date.now()-t)/864e5);if(d<1)return tr('Today');if(d<2)return tr('Yesterday');return AR?('قبل '+spNum(d)+(d<11?' أيام':' يومًا')):d+' days ago'}
 window.__sp=function(){var smv=document.getElementById('smv');return {open:!S.hidden,sf:sf,sm:smv&&!smv.hidden?smK:null}};window.__spGo=function(f){spGo(f)};window.__smOpen=function(k){smOpen(k)};
@@ -7101,9 +7162,9 @@ function renderSpace(){
  if(all||sf==='enc'){var es=all?encs.slice(0,12):spPage(encs);h+='<section class="sp-sec">'+secHead('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><path d="M16 5.500a3 3 0 0 1 0 5.500M18 14.500c1.800.8 3 2.700 3 5.500"/></svg>','Character Encounters','enc',encs.length)+(es.length?'<div class="sp-egrid">'+es.map(encCard).join('')+'</div>':secEmpty(sq?'No matching encounters.':'Start a Duo Conversation or talk to a character and it will appear here.',sq?'':'Start a Duo Conversation'))+'</section>'}
  if(all||sf==='sum'){var sk=SUMK.filter(function(k){return CAT[k]&&!ld('bayan-sumx').some(function(z){return z===k})&&mt(0,[CAT[k].t,CAT[k].a])});sk=ss==='az'?sk.sort(function(x,y){return CAT[x].t.localeCompare(CAT[y].t)}):sk;h+='<section class="sp-sec">'+secHead('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>','Book Summaries','sum',sk.length)+(sk.length?'<div class="sp-cgrid">'+(all?sk.slice(0,12):spPage(sk)).map(sumCard).join('')+'</div>':secEmpty('No matching summaries.'))+'</section>'}
  var rl=(window.bayanReadingList?bayanReadingList():rxList()).filter(function(o){return mt(0,[CAT[o.k].t,CAT[o.k].a,window.chART?chART(o.k,CAT[o.k].t):''])});
- if(all||sf==='read'){var rs=all?rl.slice(0,12):spPage(rl);h+='<section class="sp-sec">'+secHead('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.500C4.500 4 8 4 12 6c4-2 7.500-2 10-.5V19c-2.500-1.500-6-1.500-10 .5-4-2-7.500-2-10-.5z"/><path d="M12 6v13.500"/></svg>','Reading progress','read',rl.length)+(rs.length?'<div class="sp-cgrid sp-rgrid">'+rs.map(readCard).join('')+'</div>':secEmpty('Start reading any book from its page and your progress will appear here.',''))+'</section>'}
+ if(all||sf==='read'||sf==='hl'){var rs=all?rl.slice(0,12):spPage(rl);h+='<section class="sp-sec">'+secHead('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.500C4.500 4 8 4 12 6c4-2 7.500-2 10-.5V19c-2.500-1.500-6-1.500-10 .5-4-2-7.500-2-10-.5z"/><path d="M12 6v13.500"/></svg>','Reading progress','read',rl.length)+(rs.length?'<div class="sp-cgrid sp-rgrid">'+rs.map(readCard).join('')+'</div>':secEmpty('Start reading any book from its page and your progress will appear here.',''))+'</section>'}
  var hl=(window.bayanHighlights?bayanHighlights():rxHl()).filter(function(x){return CAT[x.k]&&mt(0,[x.tx,x.n||'',CAT[x.k].t])});
- if((all&&hl.length)||sf==='hl'){var hs=all?hl.slice(0,12):spPage(hl);h+='<section class="sp-sec">'+secHead('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg>','Highlights & notes','hl',hl.length)+(hs.length?'<div class="sp-cgrid sp-hgrid">'+hs.map(hlCard).join('')+'</div>':secEmpty('Select words while reading to highlight them or add a note.',''))+'</section>'}
+ if(false){var hs=all?hl.slice(0,12):spPage(hl);h+='<section class="sp-sec">'+secHead('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg>','Highlights & notes','hl',hl.length)+(hs.length?'<div class="sp-cgrid sp-hgrid">'+hs.map(hlCard).join('')+'</div>':secEmpty('Select words while reading to highlight them or add a note.',''))+'</section>'}
  if(all||sf==='books'){var bs=all?books.slice(0,12):spPage(books);h+='<section class="sp-sec">'+secHead('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.500C6 4.500 9.500 4.800 12 6.800c2.500-2 6-2.300 9-1.300V19c-3-1-6.500-.7-9 1.300C9.500 18.300 6 18 3 19z"/><path d="M12 6.800v13.500"/></svg>','Favorite Books','books',books.length)+(bs.length||!sq?'<div class="sp-grid">'+bs.map(bookCard).join('')+'<button type="button" class="sp-add" data-go="home"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>'+tr('Add Books')+'</button></div>':secEmpty('No matching books.'))+'</section>'}
  if(!all)h+=spPager();var m=$('spMain');m.className=(sview==='list'?'v-list':'')+(all?'':' sp-one');m.innerHTML=h;spHeadUI();spClamp();spReveal();
 }
@@ -7454,6 +7515,7 @@ function goHome(){closeAny();var c=document.body.classList;if(c.contains('chat-o
 function bind(root,again){root.addEventListener('click',function(e){var t=e.target,b;
  if(b=t.closest('[data-more]')){var w=b.parentNode,on=w.classList.contains('on');[].forEach.call(root.querySelectorAll('.sp-mw.on'),function(x){x.classList.remove('on')});if(!on)w.classList.add('on');return}
  [].forEach.call(root.querySelectorAll('.sp-mw.on'),function(x){x.classList.remove('on')});
+ if(b=t.closest('[data-rxn]')){rxlNotes(b.dataset.rxn,b);return}
  if(b=t.closest('[data-rx]')){if(window.bayanReadBook)bayanReadBook(b.dataset.rx,{direct:1});return}
  if(b=t.closest('[data-rxh]')){var hh=rxHl().filter(function(z){return z.id===b.dataset.rxh})[0];if(hh&&window.bayanReadBook)bayanReadBook(hh.k,{ed:hh.ed,lang:hh.lang,ch:hh.ch,p:hh.p,flash:1});return}
  if(b=t.closest('.sp-va')){spGo(b.dataset.f);return}
@@ -8388,6 +8450,36 @@ W.bayanGo=function(p){try{history.pushState({p:p},'',p)}catch(e){}apply(p)};
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();var h=a.getAttribute('href'),el=h.length>1&&D.getElementById(h.slice(1));if(el&&el.offsetParent!==null)el.scrollIntoView({behavior:RM?'auto':'smooth'});else if(h==='#top'&&!D.body.className.match(/open/))scrollTo({top:0,behavior:RM?'auto':'smooth'})});
 function boot(){var p=norm(location.pathname);lastSync=cur();if(p!=='/'&&p!=='/index.html'){wait(300,function(){apply(p,true)})}else{try{history.replaceState({p:'/'},'',location.pathname==='/index.html'?'/'+location.hash:location.href)}catch(e){}}}
 if(D.readyState==='complete')boot();else W.addEventListener('load',boot);
+})();
+</script>
+
+<div id="rxlDlg" class="rxl-dlg" hidden><div class="rxl-sc" data-rxlx></div><div class="rxl-box" role="dialog" aria-modal="true" aria-labelledby="rxlT"></div></div>
+<script>
+(function(){var D=document,W=window,box,dlg,back=null,K=null,F='all';
+function AR(){return D.documentElement.lang==='ar'||D.documentElement.dir==='rtl'}
+function T(e,a){return AR()?a:e}
+function N(n){return AR()?String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):String(n)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function list(k){try{return (JSON.parse(localStorage.getItem('bayan-rx-hl'))||[]).filter(function(x){return x.k===k&&x.kind!=='th'}).sort(function(a,b){return a.ch-b.ch||a.p-b.p||(a.s||0)-(b.s||0)})}catch(e){return []}}
+function title(k){var c=(W.__CAT||{})[k]||{};return W.chART?chART(k,c.t):c.t}
+function render(){var all=list(K),wn=all.filter(function(x){return x.n}),L=F==='notes'?wn:all,c=(W.__CAT||{})[K]||{};
+ var h='<header class="rxl-h"><img src="img/b-'+esc(K)+'.jpg" alt=""><div><h2 id="rxlT">'+T('Notes & highlights','الملاحظات والتظليلات')+'</h2><span dir="auto">'+esc(title(K))+'</span></div><button type="button" class="rxl-x" data-rxlx aria-label="'+T('Close','إغلاق')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>';
+ if(!all.length){h+='<div class="rxl-empty"><i aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg></i><b>'+T('No notes or highlights yet','لا ملاحظات أو تظليلات بعد')+'</b><p>'+T('While reading, select any words to highlight them or add a note. They will all appear here.','أثناء القراءة، حدّد أي كلمات لتظليلها أو إضافة ملاحظة، وستظهر كلها هنا.')+'</p><button type="button" class="rxl-cta" data-rxlgo>'+T('Continue reading','تابع القراءة')+'</button></div>'}
+ else{h+='<div class="rxl-f" role="group" aria-label="'+T('Show','عرض')+'"><button type="button" data-rxlf="all" aria-pressed="'+(F==='all')+'">'+T('All','الكل')+' · '+N(all.length)+'</button><button type="button" data-rxlf="notes" aria-pressed="'+(F==='notes')+'">'+T('With notes','بملاحظات')+' · '+N(wn.length)+'</button></div>';
+  if(!L.length)h+='<p class="rxl-none">'+T('None of your highlights in this book has a note yet. Tap a highlight while reading to add one.','لا توجد ملاحظات على تظليلاتك في هذا الكتاب بعد. اضغط على تظليل أثناء القراءة لإضافة ملاحظة.')+'</p>';
+  else h+='<ul class="rxl-l">'+L.map(function(x){return '<li><button type="button" class="rxl-i c'+(x.c||1)+'" data-rxlch="'+x.ch+'" data-rxlp="'+x.p+'"><small dir="auto">'+esc(x.cht||'')+'</small><q dir="auto">'+esc(String(x.tx||'').replace(/^[\s"“”«»']+|[\s"“”«»']+$/g,''))+'</q>'+(x.n?'<em dir="auto">'+esc(x.n)+'</em>':'')+'</button></li>'}).join('')+'</ul>'}
+ box.innerHTML=h}
+function open(k,btn){dlg=dlg||D.getElementById('rxlDlg');box=dlg.querySelector('.rxl-box');K=k;F='all';back=btn||D.activeElement;render();dlg.hidden=false;D.documentElement.classList.add('rxl-lock');var f=box.querySelector('[data-rxlf][aria-pressed=true]')||box.querySelector('.rxl-cta')||box.querySelector('.rxl-x');if(f)f.focus()}
+function close(){if(!dlg||dlg.hidden)return;dlg.hidden=true;D.documentElement.classList.remove('rxl-lock');if(back&&back.focus&&back.isConnected)back.focus()}
+W.rxlNotes=open;
+D.addEventListener('click',function(e){if(!dlg||dlg.hidden)return;var t=e.target,b;
+ if(t.closest('[data-rxlx]')){close();return}
+ if(b=t.closest('[data-rxlf]')){F=b.dataset.rxlf;render();var f=box.querySelector('[data-rxlf="'+F+'"]');if(f)f.focus();return}
+ if(b=t.closest('[data-rxlch]')){var k=K;close();if(W.bayanReadBook)bayanReadBook(k,{ch:+b.dataset.rxlch,p:+b.dataset.rxlp,direct:1,flash:1});return}
+ if(t.closest('[data-rxlgo]')){var k2=K;close();if(W.bayanReadBook)bayanReadBook(k2,{direct:1});return}});
+W.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}
+ if(e.key==='Tab'){var f=[].filter.call(box.querySelectorAll('button'),function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){var it=[].slice.call(box.querySelectorAll('.rxl-i'));var i=it.indexOf(D.activeElement);if(i<0&&!it.length)return;e.preventDefault();i=i<0?0:Math.max(0,Math.min(it.length-1,i+(e.key==='ArrowDown'?1:-1)));it[i].focus()}},true);
 })();
 </script>
 </body></html>
