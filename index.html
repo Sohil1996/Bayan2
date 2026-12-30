@@ -6256,14 +6256,248 @@ function cvRate(body,text,withRegen){var mt=body.querySelector('.mtools'),ar=fbA
  if(withRegen){var rg=cvToolBtn('copy',ar?'إعادة توليد':'Regenerate');rg.innerHTML=RGN;rg.classList.add('rg');rg.addEventListener('click',function(){cvRegen(body.closest('.cv-msg'))});mt.appendChild(rg)}}
 function cvRegen(msg){if(cvBusy||!msg)return;var us=cvThread.querySelectorAll('.cv-msg.u'),u=us[us.length-1];if(!u)return;var t=u.querySelector('.tx').textContent;msg.remove();cvSend(t,false,true)}
 var cvHold=0;
+var CHF={
+"أُكيدر بن عبد الملك الكندي":{bk:'dumah',en:'Ukaydir ibn Abd al-Malik al-Kindi',al:['أكيدر','ukaydir'],k:'real',img:'ch-ukaydir',r:['Ruler of Dumat al-Jandal','صاحب دومة الجندل'],d:{en:'7th century CE',ar:'القرن السابع الميلادي'},
+ s:['The Kindite ruler of Dumat al-Jandal in the early days of Islam, and the best-known name tied to the oasis.','حاكم دومة الجندل من كندة في صدر الإسلام، وأشهر اسم يرتبط بالواحة.'],
+ f:['Ukaydir ruled Dumat al-Jandal, a walled oasis on the trade routes of northern Arabia, in the 7th century. Early Islamic sources describe his encounter with an expedition sent by the Prophet in 630 CE, after which he made a treaty with Medina.\n\nIn the book he anchors the oasis’s early written history. Local tradition links him to Marid castle, which still stands over the old town.','حكم أكيدر دومة الجندل، الواحة المسوّرة على طرق التجارة في شمال الجزيرة العربية، في القرن السابع الميلادي. وتذكر المصادر الإسلامية المبكرة لقاءه بسرية بعثها النبي ﷺ سنة 630م، ثم صلحه مع المدينة.\n\nوفي الكتاب يمثّل بداية تاريخ الواحة المكتوب، ويربطه التراث المحلي بقلعة مارد التي ما زالت قائمة فوق البلدة القديمة.']},
+"خالد الديّل":{bk:'dumah',en:'Khalid al-Dayel',al:['الديل','dayel'],k:'real',img:'ch-dayel',r:['Named in the book','من شخصيات الكتاب'],
+ s:['One of the people the book names in the story of Dumat al-Jandal.','من الأشخاص الذين يذكرهم الكتاب في قصة دومة الجندل.'],
+ f:['Khalid al-Dayel is mentioned in “Dumat al-Jandal: An Open-Air Museum”. The book itself is the best source for his part in the site’s story.','يرد اسم خالد الديّل في كتاب «دومة الجندل: موقع أثري ومتحف مفتوح». والكتاب نفسه أفضل مصدر للتعرّف على دوره في قصة الموقع.']},
+"الشيخ محمد حسين مطر":{bk:'jeddah',en:'Sheikh Muhammad Husayn Matar',al:['محمد حسين مطر','matar'],k:'real',img:'ch-matar',r:['Jeddah figure','من أعلام جدة'],
+ s:['A Jeddah figure the book names in its story of the city.','من أعلام جدة الذين يذكرهم الكتاب في حكاية المدينة.'],
+ f:['Sheikh Muhammad Husayn Matar appears in “Jeddah: The Story of a City”. His life and his link to the city are told in the book’s pages.','يرد ذكر الشيخ محمد حسين مطر في كتاب «جدة.. حكاية مدينة»، وتجد سيرته وصلته بالمدينة في صفحات الكتاب.']},
+"الشيخ محمود عطية":{bk:'jeddah',en:'Sheikh Mahmoud Attiyah',al:['محمود عطية','attiyah'],k:'real',img:'ch-atiyah',r:['Jeddah figure','من أعلام جدة'],
+ s:['A Jeddah figure the book names in its story of the city.','من أعلام جدة الذين يذكرهم الكتاب في حكاية المدينة.'],
+ f:['Sheikh Mahmoud Attiyah appears in “Jeddah: The Story of a City”. His life and his link to the city are told in the book’s pages.','يرد ذكر الشيخ محمود عطية في كتاب «جدة.. حكاية مدينة»، وتجد سيرته وصلته بالمدينة في صفحات الكتاب.']},
+"عثمان زكي عمر":{bk:'jeddah',en:'Othman Zaki Omar',al:['عثمان زكي','zaki'],k:'real',img:'ch-zaki',r:['Jeddah figure','من أعلام جدة'],
+ s:['A Jeddah figure the book names in its story of the city.','من أعلام جدة الذين يذكرهم الكتاب في حكاية المدينة.'],
+ f:['Othman Zaki Omar appears in “Jeddah: The Story of a City”. His life and his link to the city are told in the book’s pages.','يرد ذكر عثمان زكي عمر في كتاب «جدة.. حكاية مدينة»، وتجد سيرته وصلته بالمدينة في صفحات الكتاب.']},
+"الملك سلمان بن عبدالعزيز آل سعود":{bk:'revival',en:'King Salman bin Abdulaziz Al Saud',al:['الملك سلمان','king salman','salman'],k:'real',img:'ch-salman',r:['King of Saudi Arabia','ملك المملكة العربية السعودية'],b:'1935-12-31',
+ s:['Custodian of the Two Holy Mosques and King of Saudi Arabia since 2015, long devoted to the history of the Arabian Peninsula.','خادم الحرمين الشريفين وملك المملكة العربية السعودية منذ 2015، وصاحب اهتمام طويل بتاريخ الجزيرة العربية.'],
+ f:['Born in Riyadh, King Salman served as Governor of Riyadh Region for about five decades and oversaw the city’s growth into a modern capital. He became Minister of Defence in 2011, Crown Prince in 2012, and King in January 2015.\n\nHe chaired the board of the King Abdulaziz Foundation for Research and Archives (Darah) and is known for his deep interest in the Kingdom’s heritage, which is why he features in this book.','وُلد الملك سلمان في الرياض، وتولّى إمارة منطقة الرياض قرابة خمسة عقود أشرف خلالها على تحوّلها إلى عاصمة حديثة. ثم أصبح وزيرًا للدفاع سنة 2011، ووليًا للعهد سنة 2012، وملكًا في يناير 2015.\n\nترأس مجلس إدارة دارة الملك عبدالعزيز، وعُرف باهتمامه العميق بتراث المملكة، ولهذا يحضر في هذا الكتاب.']},
+"الأمير سلطان بن سلمان بن عبدالعزيز آل سعود":{bk:'revival',en:'Prince Sultan bin Salman Al Saud',al:['الأمير سلطان','سلطان بن سلمان','sultan bin salman','prince sultan'],k:'real',img:'ch-sultan',r:['Author · Astronaut','المؤلف · رائد فضاء'],b:'1956-06-27',
+ s:['Author of the book, the first Arab and Muslim astronaut, and for years the head of the Kingdom’s tourism and heritage body.','مؤلف الكتاب، وأول رائد فضاء عربي مسلم، وترأس سنوات طويلة هيئة السياحة والتراث الوطني.'],
+ f:['Prince Sultan flew aboard the Space Shuttle Discovery in June 1985, becoming the first Arab and Muslim in space. He later led the Saudi Commission for Tourism and National Heritage for close to two decades.\n\nHis work focused on protecting historic sites and bringing old towns back to life, the subject of this book.','طار الأمير سلطان على متن المكوك «ديسكفري» في يونيو 1985، فكان أول عربي مسلم يصل إلى الفضاء. ثم قاد الهيئة العامة للسياحة والتراث الوطني قرابة عقدين.\n\nتركّز عمله على حماية المواقع التاريخية وإحياء البلدات القديمة، وهو موضوع هذا الكتاب.']},
+"الأستاذ الدكتور علي بن إبراهيم الغبّان":{bk:'revival',en:'Prof. Ali Ibrahim Al-Ghabban',al:['الغبان','الغبّان','ghabban'],k:'real',img:'ch-ghabban',r:['Archaeologist · Co-author','عالم آثار · مشارك في التأليف'],
+ s:['Saudi archaeologist and co-author of the book, with a long record in studying the Kingdom’s antiquities.','عالم آثار سعودي ومشارك في تأليف الكتاب، وله سجل طويل في دراسة آثار المملكة.'],
+ f:['Professor Ali Al-Ghabban is one of the best-known Saudi archaeologists. He led antiquities and museums work at the national heritage authority and took part in major surveys and exhibitions of Saudi archaeology.\n\nIn this book he brings the archaeologist’s view of the sites being revived.','الأستاذ الدكتور علي الغبّان من أبرز علماء الآثار السعوديين، تولّى ملف الآثار والمتاحف في هيئة التراث الوطني، وشارك في مسوحات ومعارض كبرى للآثار السعودية.\n\nويقدّم في هذا الكتاب نظرة عالم الآثار إلى المواقع التي يجري إحياؤها.']},
+"Sydney Carton":{bk:'cities',ar:'سيدني كارتون',al:['carton','كارتون'],k:'fic',y:1859,img:'',r:['Barrister','محامٍ'],
+ s:['A brilliant, careless London barrister who thinks his life has been wasted.','محامٍ لندني لامع ومستهتر، يرى أن حياته ضاعت سدى.'],
+ f:['Carton does the clever work behind another lawyer’s success and drinks away the rest. He looks strikingly like Charles Darnay, a likeness the plot keeps returning to.\n\nHis quiet devotion to Lucie Manette gives him the one purpose he has, and it shapes the whole novel.','يقوم كارتون بالعمل الذكي خلف نجاح محامٍ آخر، ويبدّد الباقي في الشراب. يشبه تشارلز دارني شبهًا لافتًا تعود إليه الحبكة مرارًا.\n\nوتعلّقه الصامت بلوسي مانيت يمنحه الغاية الوحيدة التي يملكها، ويصوغ الرواية كلها.']},
+"Charles Darnay":{bk:'cities',ar:'تشارلز دارني',al:['darnay','دارني'],k:'fic',y:1859,img:'',r:['French émigré','مهاجر فرنسي'],
+ s:['A French aristocrat who rejects his family’s cruelty and makes a new life in England.','أرستقراطي فرنسي يرفض قسوة عائلته ويبدأ حياة جديدة في إنجلترا.'],
+ f:['Darnay gives up his title and works as a tutor in London. His past keeps pulling him back toward France, where his family name is hated.\n\nHe stands for the idea that a person can break with the sins of their class.','يتخلّى دارني عن لقبه ويعمل مدرّسًا في لندن، لكن ماضيه يشدّه دائمًا نحو فرنسا حيث اسم عائلته مكروه.\n\nويمثّل فكرة أن الإنسان يستطيع أن يقطع مع خطايا طبقته.']},
+"Lucie Manette":{bk:'cities',ar:'لوسي مانيت',al:['lucie','لوسي'],k:'fic',y:1859,img:'',r:['The golden thread','الخيط الذهبي'],
+ s:['The warm centre of the novel, whose love holds her father and those around her together.','قلب الرواية الدافئ، وحبّها يجمع أباها ومن حولها.'],
+ f:['Lucie brings her father back to life after years of prison in the Bastille. Dickens calls her the golden thread that ties the characters together.\n\nShe represents compassion against the violence of the age.','تعيد لوسي أباها إلى الحياة بعد سنوات في سجن الباستيل، ويسمّيها ديكنز الخيط الذهبي الذي يربط الشخصيات.\n\nوهي تمثّل الرحمة في مواجهة عنف العصر.']},
+"Madame Defarge":{bk:'cities',ar:'مدام ديفارج',al:['defarge','ديفارج'],k:'fic',y:1859,img:'',r:['Revolutionary','ثائرة'],
+ s:['A wine-shop keeper in Saint Antoine who knits the names of the revolution’s enemies into her work.','صاحبة حانة في حي سانت أنطوان، تحيك أسماء أعداء الثورة في غرزها.'],
+ f:['Madame Defarge is calm, patient and unforgiving. Her hatred of the aristocracy comes from a real wrong done to her family.\n\nShe shows how justice can turn into revenge.','مدام ديفارج هادئة وصبورة ولا تغفر. وكراهيتها للأرستقراطية نابعة من ظلم حقيقي وقع على عائلتها.\n\nوتُظهر كيف يمكن للعدالة أن تتحوّل إلى انتقام.']},
+"Rich Dad":{bk:'richdad',ar:'الأب الغني',al:['rich dad','الأب الغني'],k:'book',img:'',r:['Businessman','رجل أعمال'],
+ s:['The author’s mentor: a businessman who teaches him how money works.','معلّم المؤلف: رجل أعمال يعلّمه كيف يعمل المال.'],
+ f:['Rich Dad is the father of Robert’s best friend Mike. He left school early, built businesses and taught the boys to make money work for them.\n\nThe book presents him as a real mentor, though his identity has never been confirmed.','الأب الغني هو والد مايك، صديق روبرت المقرّب. ترك الدراسة مبكرًا وبنى أعمالًا وعلّم الولدين أن يجعلا المال يعمل لصالحهما.\n\nيقدّمه الكتاب معلّمًا حقيقيًا، وإن لم تُعرف هويته على وجه اليقين.']},
+"Poor Dad":{bk:'richdad',ar:'الأب الفقير',al:['poor dad','الأب الفقير'],k:'book',img:'',r:['Educator','تربوي'],
+ s:['The author’s own father: highly educated, hard-working, and always short of money.','والد المؤلف نفسه: متعلّم جدًا ومجتهد، لكنه دائمًا في ضائقة مالية.'],
+ f:['Poor Dad is based on Robert Kiyosaki’s father, a senior education official in Hawaii. He believed in good grades and a safe job.\n\nThe book uses him to contrast two ways of thinking about money.','الأب الفقير مستوحى من والد روبرت كيوساكي، وكان مسؤولًا تربويًا كبيرًا في هاواي، يؤمن بالدرجات العالية والوظيفة الآمنة.\n\nويستخدمه الكتاب للمقارنة بين طريقتين في التفكير بالمال.']},
+"Robert":{bk:'richdad',ar:'روبرت كيوساكي',en:'Robert Kiyosaki',al:['robert','kiyosaki','روبرت','كيوساكي'],k:'real',img:'',r:['Author · Investor','مؤلف · مستثمر'],b:'1947-04-08',
+ s:['The narrator and author of “Rich Dad Poor Dad”, an American investor and personal-finance writer.','راوي «الأب الغني والأب الفقير» ومؤلفه، مستثمر أمريكي وكاتب في التمويل الشخصي.'],
+ f:['Robert Kiyosaki was born in Hilo, Hawaii. He served in the US Marine Corps, worked in sales and started several businesses before writing “Rich Dad Poor Dad” in 1997.\n\nThe book became one of the best-selling personal-finance titles ever.','وُلد روبرت كيوساكي في هيلو بهاواي، وخدم في مشاة البحرية الأمريكية، وعمل في المبيعات وأسّس عدة مشاريع قبل أن يكتب «الأب الغني والأب الفقير» سنة 1997.\n\nوأصبح الكتاب من أكثر كتب التمويل الشخصي مبيعًا على الإطلاق.']},
+"Mike":{bk:'richdad',ar:'مايك',al:['mike','مايك'],k:'book',img:'',r:['Best friend','الصديق المقرّب'],
+ s:['Rich Dad’s son and Robert’s childhood best friend.','ابن الأب الغني وصديق روبرت منذ الطفولة.'],
+ f:['Mike learns alongside Robert in his father’s businesses. The two boys work for little or no pay so they can learn how money really moves.','يتعلّم مايك مع روبرت في أعمال والده، ويعمل الولدان بأجر زهيد أو بلا أجر ليفهما كيف يتحرّك المال فعلًا.']},
+"Nelson Mandela":{bk:'mandela',ar:'نيلسون مانديلا',al:['mandela','مانديلا','madiba'],k:'real',img:'',r:['President · Activist','رئيس · مناضل'],b:'1918-07-18',d:'2013-12-05',
+ s:['South Africa’s first Black president and the face of the struggle against apartheid.','أول رئيس أسود لجنوب أفريقيا، ووجه النضال ضد نظام الفصل العنصري.'],
+ f:['Born in Mvezo, Mandela trained as a lawyer and became a leader of the African National Congress. He spent 27 years in prison, most of them on Robben Island.\n\nReleased in 1990, he led negotiations to end apartheid, shared the Nobel Peace Prize in 1993 and served as president from 1994 to 1999.','وُلد مانديلا في مفيزو، ودرس القانون وأصبح من قادة المؤتمر الوطني الأفريقي. قضى 27 عامًا في السجن، أغلبها في جزيرة روبن.\n\nوبعد الإفراج عنه سنة 1990 قاد مفاوضات إنهاء الفصل العنصري، ونال جائزة نوبل للسلام سنة 1993، وتولّى الرئاسة من 1994 إلى 1999.']},
+"Walter Sisulu":{bk:'mandela',ar:'والتر سيسولو',al:['sisulu','سيسولو'],k:'real',img:'',r:['Activist · Mentor','مناضل · معلّم'],b:'1912-05-18',d:'2003-05-05',
+ s:['Anti-apartheid leader who brought Mandela into the ANC and stayed his closest comrade.','قائد في النضال ضد الفصل العنصري، أدخل مانديلا إلى المؤتمر الوطني وظلّ أقرب رفاقه.'],
+ f:['Sisulu was Secretary-General of the ANC in the early 1950s. He was sentenced with Mandela at the Rivonia Trial and spent 26 years in prison.\n\nMandela describes him as his mentor and the wise elder of the movement.','كان سيسولو أمينًا عامًا للمؤتمر الوطني الأفريقي مطلع الخمسينيات، وحُكم عليه مع مانديلا في محاكمة ريفونيا، فقضى 26 عامًا في السجن.\n\nويصفه مانديلا بأنه معلّمه وحكيم الحركة.']},
+"Oliver Tambo":{bk:'mandela',ar:'أوليفر تامبو',al:['tambo','تامبو'],k:'real',img:'',r:['Lawyer · ANC president','محامٍ · رئيس المؤتمر الوطني'],b:'1917-10-27',d:'1993-04-24',
+ s:['Mandela’s law partner and the ANC’s leader in exile for over two decades.','شريك مانديلا في المحاماة، وقائد المؤتمر الوطني في المنفى أكثر من عقدين.'],
+ f:['In 1952 Tambo and Mandela opened the first Black-run law firm in South Africa. When the ANC was banned, Tambo left the country to build support abroad.\n\nHe led the movement from exile until 1991, having returned home at the end of 1990.','افتتح تامبو ومانديلا سنة 1952 أول مكتب محاماة يديره سود في جنوب أفريقيا. وحين حُظر المؤتمر الوطني غادر تامبو البلاد ليحشد الدعم في الخارج.\n\nقاد الحركة من المنفى حتى 1991، بعد أن عاد إلى وطنه أواخر 1990.']},
+"Winnie Mandela":{bk:'mandela',ar:'ويني مانديلا',al:['winnie','ويني'],k:'real',img:'',r:['Activist','ناشطة'],b:'1936-09-26',d:'2018-04-02',
+ s:['Social worker and activist, Mandela’s wife, who kept the struggle visible while he was in prison.','أخصائية اجتماعية وناشطة، زوجة مانديلا، أبقت النضال حاضرًا أثناء سجنه.'],
+ f:['Winnie Madikizela-Mandela married Nelson in 1958. During his imprisonment she was banned, jailed and banished, and became a powerful voice of resistance in her own right.\n\nThe couple separated in 1992 and divorced in 1996.','تزوّجت ويني ماديكيزيلا مانديلا من نيلسون سنة 1958. وخلال سجنه تعرّضت للحظر والسجن والنفي، وأصبحت صوتًا قويًا للمقاومة بذاتها.\n\nانفصل الزوجان سنة 1992 وتطلّقا سنة 1996.']},
+"Odysseus":{bk:'odyssey',ar:'أوديسيوس',al:['odysseus','ulysses','أوديسيوس','عوليس'],k:'myth',img:'',r:['King of Ithaca','ملك إيثاكا'],
+ s:['The clever king of Ithaca, trying to get home after the Trojan War.','ملك إيثاكا الداهية، يحاول العودة إلى بيته بعد حرب طروادة.'],
+ f:['Odysseus is famous for his cunning more than his strength: the wooden horse at Troy was his idea. The Odyssey follows his ten-year journey home past monsters, gods and temptations.\n\nHe is the model of the hero who survives by thinking.','اشتهر أوديسيوس بدهائه أكثر من قوّته، ففكرة الحصان الخشبي في طروادة كانت فكرته. وتتبع الأوديسة رحلة عودته عشر سنوات بين الوحوش والآلهة والإغراءات.\n\nوهو نموذج البطل الذي ينجو بعقله.']},
+"Penelope":{bk:'odyssey',ar:'بينيلوبي',al:['penelope','بينيلوبي','بنلوب'],k:'myth',img:'',r:['Queen of Ithaca','ملكة إيثاكا'],
+ s:['Odysseus’s wife, who holds off a houseful of suitors for twenty years.','زوجة أوديسيوس، تصدّ بيتًا مليئًا بالخطّاب عشرين عامًا.'],
+ f:['Penelope is as clever as her husband. She promises to choose a suitor once she finishes weaving a shroud, then undoes her work every night.\n\nShe is the symbol of patience and loyalty in the poem.','بينيلوبي داهية مثل زوجها؛ تعد الخطّاب بالاختيار حين تنتهي من نسج كفن، ثم تنقض ما نسجته كل ليلة.\n\nوهي رمز الصبر والوفاء في الملحمة.']},
+"Telemachus":{bk:'odyssey',ar:'تيليماكوس',al:['telemachus','تيليماكوس','تليماك'],k:'myth',img:'',r:['Prince of Ithaca','أمير إيثاكا'],
+ s:['Odysseus’s son, who grows from a boy into a man while searching for his father.','ابن أوديسيوس، يكبر من فتى إلى رجل وهو يبحث عن أبيه.'],
+ f:['Telemachus was a baby when his father left for Troy. The poem opens with him setting out to find news of Odysseus, guided by Athena.','كان تيليماكوس رضيعًا حين رحل أبوه إلى طروادة. وتبدأ الملحمة به وهو يخرج بحثًا عن أخبار أوديسيوس، بإرشاد من أثينا.']},
+"Athena":{bk:'odyssey',ar:'أثينا',al:['athena','أثينا'],k:'myth',img:'',r:['Goddess of wisdom','إلهة الحكمة'],
+ s:['The Greek goddess of wisdom and Odysseus’s protector.','إلهة الحكمة عند الإغريق، وحامية أوديسيوس.'],
+ f:['Athena admires Odysseus for his intelligence. Throughout the poem she appears in disguise to advise him and his son.','تُعجب أثينا بذكاء أوديسيوس، وتظهر طوال الملحمة متنكّرة لتنصحه هو وابنه.']},
+"أنور السادات":{bk:'sadat',en:'Anwar Sadat',al:['السادات','sadat'],k:'real',img:'',r:['President of Egypt','رئيس مصر'],b:'1918-12-25',d:'1981-10-06',
+ s:['President of Egypt from 1970 to 1981 and the narrator of his own story.','رئيس مصر من 1970 إلى 1981، وراوي قصته بنفسه.'],
+ f:['Born in Mit Abu al-Kum in the Nile Delta, Sadat was an army officer and one of the Free Officers of 1952. He became president after Gamal Abdel Nasser.\n\nHe led Egypt in the October 1973 war, signed the peace treaty with Israel and shared the Nobel Peace Prize in 1978. He was assassinated in 1981.','وُلد السادات في ميت أبو الكوم بالمنوفية، وكان ضابطًا في الجيش ومن الضباط الأحرار سنة 1952، ثم تولّى الرئاسة بعد جمال عبد الناصر.\n\nقاد مصر في حرب أكتوبر 1973، ووقّع معاهدة السلام، وتقاسم جائزة نوبل للسلام سنة 1978، واغتيل سنة 1981.']},
+"العقاد":{bk:'akkad',en:'Abbas Mahmoud al-Aqqad',al:['العقاد','عباس محمود العقاد','aqqad','akkad'],k:'real',img:'',r:['Writer · Poet · Critic','كاتب · شاعر · ناقد'],b:'1889-06-28',d:'1964-03-12',
+ s:['One of the giants of modern Arabic literature, famous for his “Abqariyyat” (geniuses) series.','من أعلام الأدب العربي الحديث، واشتهر بسلسلة «العبقريات».'],
+ f:['Born in Aswan, al-Aqqad left school early and taught himself, becoming a major essayist, poet and critic. He co-founded the Diwan school of poetry.\n\nHe wrote more than a hundred books and was a member of the Arabic Language Academy in Cairo.','وُلد العقاد في أسوان، وترك المدرسة مبكرًا وعلّم نفسه بنفسه، حتى أصبح من كبار كتّاب المقال والشعراء والنقاد، وشارك في تأسيس مدرسة الديوان.\n\nكتب أكثر من مئة كتاب، وكان عضوًا في مجمع اللغة العربية بالقاهرة.']},
+"Macbeth":{bk:'macbeth',ar:'ماكبث',al:['macbeth','ماكبث'],k:'fic',y:1606,img:'ch-macbeth',r:['General · Thane of Glamis','قائد · سيّد غلاميس'],
+ s:['A brave Scottish general whose ambition is woken by a prophecy.','قائد اسكتلندي شجاع، توقظ نبوءةٌ طموحه.'],
+ f:['Macbeth starts the play as a loyal hero of the battlefield. Three witches tell him he will be king, and the idea will not leave him.\n\nShakespeare loosely based him on a real Scottish king, Macbeth, who reigned from 1040 to 1057.','يبدأ ماكبث المسرحية بطلًا وفيًّا في ساحة المعركة، ثم تخبره ثلاث ساحرات أنه سيصبح ملكًا، فلا تفارقه الفكرة.\n\nاستوحاه شكسبير بتصرّف من ملك اسكتلندي حقيقي اسمه ماكبث حكم من 1040 إلى 1057.']},
+"Lady Macbeth":{bk:'macbeth',ar:'الليدي ماكبث',al:['lady macbeth','الليدي ماكبث','ليدي ماكبث'],k:'fic',y:1606,img:'ch-ladymacbeth',r:['Macbeth’s wife','زوجة ماكبث'],
+ s:['Macbeth’s wife, sharper and bolder than him at the start.','زوجة ماكبث، أكثر حدّة وجرأة منه في البداية.'],
+ f:['Lady Macbeth calls on dark spirits to make her hard and questions her husband’s courage. She is one of Shakespeare’s most powerful female roles.\n\nHer story is about what guilt does to a mind.','تستدعي الليدي ماكبث الأرواح المظلمة لتقسّي قلبها، وتشكّك في شجاعة زوجها، وهي من أقوى أدوار النساء عند شكسبير.\n\nوقصتها عمّا يفعله الذنب بالعقل.']},
+"Banquo":{bk:'macbeth',ar:'بانكو',al:['banquo','بانكو'],k:'fic',y:1606,img:'ch-banquo',r:['General · Friend','قائد · صديق'],
+ s:['Macbeth’s fellow general, who hears the same prophecy and chooses differently.','رفيق ماكبث في القيادة، يسمع النبوءة نفسها ويختار طريقًا آخر.'],
+ f:['The witches tell Banquo his descendants will be kings. He is tempted too, but holds back, which makes him Macbeth’s mirror and his conscience.','تخبر الساحرات بانكو أن أبناءه سيكونون ملوكًا. يُغريه ذلك أيضًا لكنه يتماسك، فيصبح مرآة ماكبث وضميره.']},
+"Duncan":{bk:'macbeth',ar:'دنكان',al:['duncan','دنكان'],k:'fic',y:1606,img:'ch-duncan',r:['King of Scotland','ملك اسكتلندا'],
+ s:['The gentle, trusting King of Scotland who rewards Macbeth for his bravery.','ملك اسكتلندا الطيّب الواثق، يكافئ ماكبث على شجاعته.'],
+ f:['Duncan is generous but a poor judge of people, as he admits himself. He is based on the real King Duncan I of Scotland, who reigned from 1034 to 1040.','دنكان كريم لكنه لا يحسن الحكم على الناس، كما يعترف هو نفسه. وهو مستوحى من الملك دنكان الأول ملك اسكتلندا الذي حكم من 1034 إلى 1040.']},
+"The Witches":{bk:'macbeth',ar:'الساحرات',al:['witches','weird sisters','الساحرات'],k:'fic',y:1606,img:'ch-witches',r:['The weird sisters','الأخوات الغريبات'],
+ s:['Three strange figures on the heath who speak the prophecies that drive the play.','ثلاث شخصيات غريبة في البرية، تنطق بالنبوءات التي تحرّك المسرحية.'],
+ f:['The witches never tell anyone what to do. They only describe a future, which is why readers still argue about fate and free will in the play.','لا تأمر الساحرات أحدًا بشيء، بل يصفن المستقبل فقط، ولهذا ما زال القرّاء يتجادلون حول القدر والاختيار في المسرحية.']},
+"Macduff":{bk:'macbeth',ar:'ماكدف',al:['macduff','ماكدف'],k:'fic',y:1606,img:'ch-macduff',r:['Thane of Fife','سيّد فايف'],
+ s:['A Scottish nobleman who suspects Macbeth early and refuses to bow to him.','نبيل اسكتلندي يشكّ في ماكبث مبكرًا ويرفض الخضوع له.'],
+ f:['Macduff is loyal to Scotland rather than to whoever sits on the throne. He becomes the play’s voice of justice.','ولاء ماكدف لاسكتلندا لا لمن يجلس على العرش، ويصبح صوت العدالة في المسرحية.']},
+"Othello":{bk:'othello',ar:'عطيل',al:['othello','عطيل'],k:'fic',y:1604,img:'ch-othello',r:['General of Venice','قائد البندقية'],
+ s:['A respected Moorish general in the service of Venice, honest and proud.','قائد مغربي محترم في خدمة البندقية، صادق وأبيّ.'],
+ f:['Othello has won his place through his deeds and his storytelling, which is how he wins Desdemona too. His trust in others is his greatest strength and his weak point.','نال عطيل مكانته بأفعاله وببراعته في الحكي، وبها كسب ديدمونة أيضًا. وثقته بالآخرين أكبر نقاط قوّته وأضعفها في آن.']},
+"Desdemona":{bk:'othello',ar:'ديدمونة',al:['desdemona','ديدمونة','ديزدمونة'],k:'fic',y:1604,img:'ch-desdemona',r:['Othello’s wife','زوجة عطيل'],
+ s:['A Venetian noblewoman who marries Othello against her father’s wishes.','نبيلة من البندقية تتزوّج عطيل رغم أبيها.'],
+ f:['Desdemona is braver than she first seems: she defends her choice of husband before the whole Senate. She stays loyal even as suspicion grows around her.','ديدمونة أشجع ممّا تبدو، فهي تدافع عن اختيارها لزوجها أمام مجلس الشيوخ كله، وتبقى وفيّة حتى حين يكبر الشك من حولها.']},
+"Iago":{bk:'othello',ar:'ياغو',al:['iago','ياغو'],k:'fic',y:1604,img:'ch-iago',r:['Ensign','حامل الراية'],
+ s:['Othello’s ensign, trusted by everyone and loyal to no one.','حامل راية عطيل، يثق به الجميع ولا يخلص لأحد.'],
+ f:['Iago gives different reasons for his hatred at different times, and none fully explains it. He never forces anyone; he only suggests.\n\nHe is often called one of the greatest villains in English drama.','يقدّم ياغو أسبابًا مختلفة لحقده في أوقات مختلفة، ولا يفسّره أيّ منها تمامًا. لا يُجبر أحدًا، بل يكتفي بالإيحاء.\n\nويُعدّ غالبًا من أعظم الأشرار في المسرح الإنجليزي.']},
+"Cassio":{bk:'othello',ar:'كاسيو',al:['cassio','كاسيو'],k:'fic',y:1604,img:'ch-cassio',r:['Lieutenant','الملازم'],
+ s:['Othello’s young lieutenant, charming and well-mannered.','ملازم عطيل الشاب، لطيف ومهذّب.'],
+ f:['Cassio was promoted over Iago, which is one of the grudges Iago names. His good manners with women become a tool in Iago’s hands.','رُقّي كاسيو بدلًا من ياغو، وهذه من الضغائن التي يذكرها ياغو. ولطفه مع النساء يصبح أداة في يد ياغو.']},
+"Brabantio":{bk:'othello',ar:'برابانتيو',al:['brabantio','برابانتيو'],k:'fic',y:1604,img:'ch-brabantio',r:['Venetian senator','عضو مجلس الشيوخ'],
+ s:['Desdemona’s father, a senator who cannot accept her marriage.','والد ديدمونة، عضو في مجلس الشيوخ لا يتقبّل زواجها.'],
+ f:['Brabantio once welcomed Othello into his home, yet is outraged when his daughter marries him. His warning about deception plants an early seed of doubt.','استقبل برابانتيو عطيل في بيته من قبل، لكنه يثور حين تتزوّجه ابنته، وتحذيره من الخداع يزرع بذرة شك مبكرة.']},
+"Pierre":{bk:'war',ar:'بيير',al:['pierre','bezukhov','بيير','بيزوخوف'],k:'fic',y:1869,img:'ch-pierre',r:['Count Bezukhov','الكونت بيزوخوف'],
+ s:['An awkward, kind-hearted young man searching for the meaning of life.','شاب أخرق طيّب القلب، يبحث عن معنى الحياة.'],
+ f:['Pierre is the illegitimate son of a rich count and suddenly inherits a fortune. He tries one philosophy after another, from Freemasonry to war, looking for something to believe in.\n\nMany readers see him as Tolstoy’s voice in the novel.','بيير ابن غير شرعي لكونت ثري، يرث فجأة ثروة طائلة، ويجرّب فلسفة بعد أخرى، من الماسونية إلى الحرب، بحثًا عمّا يؤمن به.\n\nويرى كثير من القرّاء أنه صوت تولستوي في الرواية.']},
+"Natasha":{bk:'war',ar:'ناتاشا',al:['natasha','rostova','ناتاشا','روستوفا'],k:'fic',y:1869,img:'ch-natasha',r:['Countess Rostova','الكونتيسة روستوفا'],
+ s:['The lively youngest daughter of the Rostov family, full of feeling.','الابنة الصغرى المفعمة بالحياة في عائلة روستوف.'],
+ f:['Natasha grows from a joyful girl into a woman who has known loss and mistakes. Her famous folk dance at her uncle’s house is one of the novel’s best-loved scenes.','تكبر ناتاشا من فتاة مرحة إلى امرأة عرفت الفقد والأخطاء، ورقصتها الشعبية الشهيرة في بيت عمّها من أحب مشاهد الرواية.']},
+"Prince Andrei":{bk:'war',ar:'الأمير أندريه',al:['andrei','bolkonsky','أندريه','بولكونسكي'],k:'fic',y:1869,img:'ch-andrei',r:['Officer','ضابط'],
+ s:['A proud, serious officer who goes to war looking for glory.','ضابط جادّ وأبيّ، يذهب إلى الحرب بحثًا عن المجد.'],
+ f:['Andrei Bolkonsky is bored by society and admires Napoleon at first. Lying wounded under the sky at Austerlitz, he begins to see glory very differently.','يملّ أندريه بولكونسكي حياة المجتمع ويعجب بنابليون في البداية، وحين يرقد جريحًا تحت سماء أوسترليتز يبدأ في رؤية المجد بعين أخرى.']},
+"Napoleon":{bk:'war',ar:'نابليون بونابرت',en:'Napoleon Bonaparte',al:['napoleon','bonaparte','نابليون'],k:'real',img:'ch-napoleon',r:['Emperor of France','إمبراطور فرنسا'],b:'1769-08-15',d:'1821-05-05',
+ s:['French military leader and Emperor of the French, whose invasion of Russia frames the novel.','قائد عسكري فرنسي وإمبراطور الفرنسيين، وغزوه لروسيا هو إطار الرواية.'],
+ f:['Born in Ajaccio, Corsica, Napoleon rose through the French Revolution to crown himself emperor in 1804. His invasion of Russia in 1812 ended in a disastrous retreat.\n\nHe died in exile on the island of Saint Helena. In the novel, Tolstoy deliberately shrinks him to argue that history is not made by great men.','وُلد نابليون في أجاكسيو بكورسيكا، وصعد مع الثورة الفرنسية حتى توّج نفسه إمبراطورًا سنة 1804، وانتهى غزوه لروسيا سنة 1812 بانسحاب كارثي.\n\nتوفي منفيًا في جزيرة سانت هيلينا. وفي الرواية يصغّره تولستوي عمدًا ليقول إن التاريخ لا يصنعه العظماء.']},
+"The Dreamer":{bk:'nights',ar:'الحالم',al:['dreamer','الحالم'],k:'fic',y:1848,img:'ch-dreamer',r:['The narrator','الراوي'],
+ s:['A lonely young man in St Petersburg who lives mostly in his imagination.','شاب وحيد في سانت بطرسبرغ، يعيش في خياله أكثر من الواقع.'],
+ f:['The Dreamer has no name. He knows the city’s houses better than its people, until one night he meets a girl crying on a bridge.','لا يحمل الحالم اسمًا، ويعرف بيوت المدينة أكثر من أهلها، حتى يلتقي ذات ليلة بفتاة تبكي على جسر.']},
+"Nastenka":{bk:'nights',ar:'ناستنكا',al:['nastenka','ناستنكا','ناستينكا'],k:'fic',y:1848,img:'ch-nastenka',r:['The girl on the bridge','فتاة الجسر'],
+ s:['A young woman waiting for someone who promised to come back.','شابة تنتظر شخصًا وعد بالعودة.'],
+ f:['Nastenka lives with her strict grandmother, who once pinned their dresses together to keep her home. She shares her story with the Dreamer over four nights.','تعيش ناستنكا مع جدّة صارمة كانت تشبك فستانيهما معًا لتبقيها في البيت، وتروي قصتها للحالم على مدى أربع ليالٍ.']},
+"The Lodger":{bk:'nights',ar:'المستأجر',al:['lodger','المستأجر'],k:'fic',y:1848,img:'ch-lodger',r:['A figure at the edge','شخصية على الهامش'],
+ s:['The young man who rented a room in Nastenka’s house.','الشاب الذي استأجر غرفة في بيت ناستنكا.'],
+ f:['The Lodger is mostly offstage, but he is the reason Nastenka goes to the bridge each night.','يغيب المستأجر عن المشهد غالبًا، لكنه السبب في ذهاب ناستنكا إلى الجسر كل ليلة.']},
+"الجبلاوي":{bk:'gebelawi',en:'Gebelawi',al:['gebelawi','jabalawi'],k:'fic',y:1959,img:'ch-jabalawi',r:['Master of the Great House','صاحب البيت الكبير'],
+ s:['The powerful, distant founder of the alley and owner of the Great House.','مؤسس الحارة القوي البعيد، وصاحب البيت الكبير.'],
+ f:['Gebelawi owns the estate everyone in the alley depends on, yet he shuts himself away from them. Generations wait for him to return and set things right.','يملك الجبلاوي الوقف الذي تعيش عليه الحارة كلها، لكنه يعتزل أهلها، وتنتظر الأجيال عودته ليصلح الحال.']},
+"أدهم":{bk:'gebelawi',en:'Adham',al:['adham'],k:'fic',y:1959,img:'ch-adham',r:['Son of the Great House','ابن البيت الكبير'],
+ s:['Gebelawi’s gentle son, chosen to manage the estate.','ابن الجبلاوي الطيّب، اختاره أبوه لإدارة الوقف.'],
+ f:['Adham loves the garden of the Great House and its quiet. His story opens the novel and sets the pattern for everything after it.','يحب أدهم حديقة البيت الكبير وهدوءها، وقصته تفتتح الرواية وترسم النمط لكل ما بعدها.']},
+"جبل":{bk:'gebelawi',en:'Gabal',al:['gabal','jabal'],k:'fic',y:1959,img:'ch-jabal',r:['Son of the alley','من أبناء الحارة'],
+ s:['A strong man of the alley who stands up for his people.','رجل قوي من أبناء الحارة ينتصر لأهله.'],
+ f:['Gabal leads his clan to claim their right in the estate, bringing order and justice by strength.','يقود جبل أهله لاسترداد حقهم في الوقف، ويقيم النظام والعدل بالقوة.']},
+"رفاعة":{bk:'gebelawi',en:'Rifaa',al:['rifaa','rifa'],k:'fic',y:1959,img:'ch-rifaa',r:['The healer','صاحب الدعوة'],
+ s:['A gentle man who wants to heal the alley through love rather than power.','رجل رقيق يريد أن يشفي الحارة بالمحبة لا بالقوة.'],
+ f:['Rifaa cares nothing for the estate’s money. He devotes himself to freeing people from the evil inside them.','لا يكترث رفاعة بمال الوقف، ويكرّس نفسه لتخليص الناس من الشر الذي في داخلهم.']},
+"قاسم":{bk:'gebelawi',en:'Qassem',al:['qassem','qasim'],k:'fic',y:1959,img:'ch-qasim',r:['Son of the alley','من أبناء الحارة'],
+ s:['A young shepherd who unites the alley around a vision of fairness.','راعٍ شاب يجمع الحارة حول رؤية للعدل.'],
+ f:['Qassem combines Gabal’s strength and Rifaa’s compassion, and tries to share the estate among everyone.','يجمع قاسم قوة جبل ورحمة رفاعة، ويسعى لتقسيم الوقف بين الجميع.']},
+"عرفة":{bk:'gebelawi',en:'Arafa',al:['arafa'],k:'fic',y:1959,img:'ch-arafa',r:['Man of knowledge','رجل العلم'],
+ s:['A magician-scientist who believes knowledge can save the alley.','ساحر وعالم يؤمن أن المعرفة قادرة على إنقاذ الحارة.'],
+ f:['Arafa works in his secret laboratory, and his curiosity leads him toward the Great House itself.','يعمل عرفة في مختبره السرّي، ويقوده فضوله نحو البيت الكبير نفسه.']}
+};
+
+/* chat1: character cards + formatted answers */
+function chAr(){return document.documentElement.dir==='rtl'}
+function chNm(key){var e=CHF[key];if(!e)return key;return chAr()?(e.ar||key):(e.en||key)}
+function chBookT(k){var b=CAT[k];if(!b)return '';return chAr()?chART(k,b.t):b.t}
+function chFind(t,k){var low=String(t||'').toLowerCase(),best=null,bl=0;
+  Object.keys(CHF).forEach(function(key){var e=CHF[key];if(k&&e.bk!==k)return;
+    [key,e.ar,e.en].concat(e.al||[]).forEach(function(n){if(!n)return;var x=String(n).toLowerCase();if(x.length>bl&&low.indexOf(x)>-1){best=key;bl=x.length}})});
+  return best}
+var CHABOUT=/(tell me about|who('s| is| was)|more about|meet|bio|biography|introduce|حدّثني عن|حدثني عن|أخبرني عن|من هو|من هي|من يكون|من تكون|تعرّف على|تعرف على|عرّفني|عرفني|سيرة|نبذة)/i;
+function chDate(v){if(!v)return null;if(typeof v==='object')return v[chAr()?'ar':'en'];var d=new Date(v+'T12:00:00');try{return d.toLocaleDateString(chAr()?'ar':'en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(x){return v}}
+function chAge(e){if(!e.b||typeof e.b!=='string')return null;var b=new Date(e.b+'T12:00:00'),d=e.d&&typeof e.d==='string'?new Date(e.d+'T12:00:00'):new Date(),a=d.getFullYear()-b.getFullYear();if(d.getMonth()<b.getMonth()||(d.getMonth()===b.getMonth()&&d.getDate()<b.getDate()))a--;return a}
+function chFacts(key){var e=CHF[key],ar=chAr(),L=function(en,a){return ar?a:en},rows=[],ns=L('Not recorded','غير مذكور');
+  if(e.k==='real'){var ag=chAge(e);rows.push([L('Born','الميلاد'),chDate(e.b)||ns]);
+    rows.push([L('Died','الوفاة'),e.d?chDate(e.d):(e.b?L('Living','على قيد الحياة'):ns)]);
+    rows.push([L('Age','العمر'),ag==null?'—':(e.d?L('Died aged '+ag,'توفي عن '+ag+' عامًا'):L(ag+' years',ag+' عامًا'))])}
+  else{rows.push([L('Type','النوع'),e.k==='myth'?L('Mythological figure','شخصية أسطورية'):(e.k==='book'?L('Figure in the book','شخصية في الكتاب'):L('Fictional character','شخصية خيالية'))]);
+    rows.push([L('Appears in','تظهر في'),ar?'«'+chBookT(e.bk)+'»':chBookT(e.bk)]);
+    rows.push([L('First published','أول نشر'),e.y?String(e.y):(e.k==='myth'?L('c. 8th century BCE','نحو القرن الثامن ق.م'):'—')])}
+  return rows}
+function chInit(n){var w=String(n).replace(/^(the|al-|ال)\s*/i,'').split(/\s+/);return (w[0]||'?').charAt(0)+(w[1]?w[1].charAt(0):'')}
+function chCardEl(key,k){var e=CHF[key],ar=chAr(),L=function(en,a){return ar?a:en},nm=chNm(key),c=document.createElement('div');c.className='chc';c.setAttribute('data-noar','');c.dir=ar?'rtl':'ltr';
+  var fid='chcF'+Math.random().toString(36).slice(2,8),full=(e.f[ar?1:0]||'').split(/\n\n/).map(function(x){return '<p>'+cvEsc(x)+'</p>'}).join('');
+  var facts=chFacts(key).map(function(r){return '<div><dt>'+cvEsc(r[0])+'</dt><dd>'+cvEsc(r[1])+'</dd></div>'}).join('');
+  var canTalk=e.k!=='real'&&cvCtx&&cvCtx.k===e.bk&&window.bayanTalkTo;
+  var kind=e.k==='real'?L('Real person','شخصية حقيقية'):(e.k==='myth'?L('Mythology','أسطورة'):L('Character','شخصية'));
+  c.innerHTML='<div class="chc-top"><div class="chc-ph">'+(e.img?'<img src="img/'+e.img+'.jpg" alt="">':'')+'<span class="chc-in" aria-hidden="true">'+cvEsc(chInit(nm))+'</span></div><div class="chc-id"><span class="chc-kind">'+cvEsc(kind)+'</span><h4>'+cvEsc(nm)+'</h4><span class="chc-job">'+cvEsc(e.r[ar?1:0])+'</span></div></div>'+
+    '<dl class="chc-facts">'+facts+'</dl><p class="chc-bio">'+cvEsc(e.s[ar?1:0])+'</p><div class="chc-full" id="'+fid+'" hidden>'+full+'</div>'+
+    '<div class="chc-act"><button type="button" class="chc-more" aria-expanded="false" aria-controls="'+fid+'"><span>'+L('See full bio','اقرأ السيرة كاملة')+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
+    (canTalk?'<button type="button" class="chc-talk">'+cvEsc(L('Talk to ','تحدّث مع ')+nm)+'</button>':'')+'</div>';
+  var im=c.querySelector('.chc-ph img');if(im){im.addEventListener('error',function(){im.remove()});im.addEventListener('load',function(){c.querySelector('.chc-ph').classList.add('ok')})}
+  var mb=c.querySelector('.chc-more'),fl=c.querySelector('.chc-full');mb.addEventListener('click',function(){var o=fl.hidden;fl.hidden=!o;mb.setAttribute('aria-expanded',String(o));mb.querySelector('span').textContent=o?L('Show less','عرض أقل'):L('See full bio','اقرأ السيرة كاملة');c.classList.toggle('open',o);if(o)cvBottom()});
+  var tb=c.querySelector('.chc-talk');if(tb)tb.addEventListener('click',function(){bayanTalkTo(key)});
+  return c}
+function chOthers(key,k){var pre=chAr()?'حدّثني عن ':'Tell me about ';return (CHR[k]||[]).filter(function(x){return x[0]!==key&&CHF[x[0]]}).slice(0,2).map(function(x){return pre+chNm(x[0])})}
+function chAnswer(t,c){var k=c&&c.k&&CHR[c.k]?c.k:null,key=chFind(t,k);if(!key)return null;
+  var e=CHF[key],nm=chNm(key),stripped=String(t).trim().replace(/[?؟.!]+$/,'').toLowerCase();
+  var isName=[key,e.ar,e.en].concat(e.al||[]).some(function(n){return n&&String(n).toLowerCase()===stripped});
+  if(!CHABOUT.test(t)&&!isName)return null;
+  var ar=chAr(),L=function(en,a){return ar?a:en},bk=e.bk,bt=chBookT(bk),row=(CHR[bk]||[]).filter(function(x){return x[0]===key})[0],lead='';
+  if(c&&c.d&&c.d.qa&&c.k===bk){var names=[key,e.ar,e.en].concat(e.al||[]).filter(Boolean).map(function(x){return String(x).toLowerCase()});c.d.qa.some(function(q){if(names.some(function(n){return q[0].test(n)})&&!(spoilerFree&&SPW.test(q[1]))){lead=q[1];return true}})}
+  if(!lead&&e.k==='real'&&ar&&window.chAbout&&chAbout(key))lead=chAbout(key);
+  if(!lead)lead=L(nm+' is one of the people at the heart of “'+bt+'”. Here’s a quick look at who they are, and where to go next.',nm+' من الشخصيات الحاضرة في «'+bt+'». إليك لمحة سريعة عنها، وإلى أين تتابع.');
+  var kind=e.k==='real'?L('Real person','شخصية حقيقية'):(e.k==='myth'?L('Figure from Greek mythology','شخصية من الأساطير الإغريقية'):(e.k==='book'?L('Figure in the book','شخصية في الكتاب'):L('Fictional character','شخصية خيالية')));
+  var md='## '+L('Meet ','تعرّف على ')+nm+'\n'+lead+'\n\n### '+L('At a glance','في لمحة')+'\n- **'+L('Role','الدور')+':** '+e.r[ar?1:0]+(row&&row[1]&&row[1].toLowerCase().indexOf(e.r[ar?1:0].toLowerCase())<0&&e.r[ar?1:0].toLowerCase().indexOf(row[1].toLowerCase())<0&&!/من شخصيات الكتاب|مؤلف الكتاب/.test(row[1])&&(/[\u0600-\u06FF]/.test(row[1])===ar)?' · '+row[1]:'')+'\n- **'+L('Type','النوع')+':** '+kind+'\n- **'+L('Appears in','يظهر في')+':** '+(ar?'«'+bt+'»':'“'+bt+'”')+'\n\n### '+L('Keep exploring','تابع الاستكشاف')+'\n- ['+L('Open the book','افتح الكتاب')+'](act:read:'+bk+')';
+  if(e.k!=='real'&&c&&c.k===bk)md+='\n- ['+L('Talk to ','تحدّث مع ')+nm+'](act:talk:'+encodeURIComponent(key)+')';
+  if(typeof UNI!=='undefined'&&UNI[bk]&&c&&c.k===bk)md+='\n- ['+L('Explore the book’s world','استكشف عالم الكتاب')+'](act:uni)';
+  return {t:md,c:chOthers(key,bk),card:{chr:key,k:bk}}}
+function chKeyFor(t){var key=null;Object.keys(CHF).some(function(x){var e=CHF[x];if([x,e.ar,e.en].indexOf(t)>-1){key=x;return true}});return key}
+function cvTopic(t,fb){var s=String(t||'').trim().replace(/[?؟.!]+$/,'').replace(/^(please\s+)?(tell me about|tell me|explore|discover|meet|show me|what about|explain|اشرح لي|اشرح|حدّثني عن|حدثني عن|أخبرني عن|استكشف|اكتشف|تعرّف على|تعرف على)\s+/i,'');if(!s)return fb;var w=s.split(/\s+/);if(w.length>9)s=w.slice(0,9).join(' ')+'…';return s.charAt(0).toUpperCase()+s.slice(1)}
+function cvSplit(x){return String(x).split(/(?<=[.!?؟])\s+(?=\S)/).filter(Boolean)}
+function cvKeep(k){var ar=chAr(),L=function(en,a){return ar?a:en},l=['['+L('Open the book','افتح الكتاب')+'](act:read:'+k+')'];if(typeof UNI!=='undefined'&&UNI[k])l.push('['+L('Explore its world','استكشف عالمه')+'](act:uni)');return '**'+L('Keep exploring','تابع الاستكشاف')+':** '+l.join(' · ')}
+function cvQA(t,row,c){var ar=chAr(),ss=cvSplit(row[1]),md='## '+cvTopic(t,c.t)+'\n'+ss[0];
+  var rest=ss.slice(1);if(rest.length>=2)md+='\n'+rest.map(function(x){return '- '+x}).join('\n');else if(rest.length)md+='\n\n'+rest[0];
+  md+='\n\n'+cvKeep(c.k);var card=row[3];if(card&&/^p-/.test(card.img||'')){var key=chKeyFor(card.t);if(key)card={chr:key,k:c.k}}
+  return {t:md,c:row[2]||[],card:card}}
+function cvMdIs(t){return /\n/.test(t)&&/^#{2,4} |\n- |\*\*|\]\(act:/m.test(t)}
+function cvMdIn(s){s=cvEsc(s);s=s.replace(/\[([^\]]+)\]\((act:[^)\s]+|https?:\/\/[^)\s]+)\)/g,function(m,a,u){if(/^act:/.test(u))return '<a href="#" class="cv-ln" data-act="'+u.slice(4)+'">'+a+'</a>';return '<a class="cv-ln" href="'+u+'" target="_blank" rel="noopener">'+a+'</a>'});return s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}
+function cvMdBlocks(t){var out=[],ls=String(t).split('\n'),i=0;while(i<ls.length){var l=ls[i],m;
+  if(!l.trim()){i++;continue}
+  if(m=l.match(/^(#{2,4}) (.*)$/)){var tg=['h3','h4','h5'][m[1].length-2];out.push('<'+tg+'>'+cvMdIn(m[2])+'</'+tg+'>');i++;continue}
+  if(/^- /.test(l)){var it=[];while(i<ls.length&&/^- /.test(ls[i])){it.push('<li>'+cvMdIn(ls[i].slice(2))+'</li>');i++}out.push('<ul>'+it.join('')+'</ul>');continue}
+  if(/^\d+\. /.test(l)){var it2=[];while(i<ls.length&&/^\d+\. /.test(ls[i])){it2.push('<li>'+cvMdIn(ls[i].replace(/^\d+\. /,''))+'</li>');i++}out.push('<ol>'+it2.join('')+'</ol>');continue}
+  var pp=[];while(i<ls.length&&ls[i].trim()&&!/^(#{2,4} |- |\d+\. )/.test(ls[i])){pp.push(ls[i]);i++}out.push('<p>'+cvMdIn(pp.join(' '))+'</p>')}
+  return out}
+function cvMdPlain(t){if(!cvMdIs(t))return t;return String(t).replace(/^#{2,4} /gm,'').replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^- /gm,'• ')}
+function cvMdRun(p,text,card,bub,done){var d=document.createElement('div');d.className='cv-md';d.dir='auto';d.setAttribute('data-noar','');p.replaceWith(d);
+  if(card&&card.chr&&CHF[card.chr]){bub.classList.add('wide');bub.insertBefore(chCardEl(card.chr,card.k),d)}
+  var bl=cvMdBlocks(text);if(rm){d.innerHTML=bl.join('');done();return}
+  var i=0;(function step(){if(i>=bl.length){done();return}var w=document.createElement('div');w.className='cv-mdb';w.innerHTML=bl[i++];d.appendChild(w);cvBottom();cvLater(step,140)})()}
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a.cv-ln[data-act]');if(!a)return;ev.preventDefault();var p=a.getAttribute('data-act').split(':'),op=p[0],v=decodeURIComponent(p.slice(1).join(':'));
+  if(op==='read'&&window.bayanReadBook)bayanReadBook(v);else if(op==='talk'&&window.bayanTalkTo)bayanTalkTo(v);else if(op==='uni'&&window.bayanUniverse)bayanUniverse();else if(op==='ask')cvSend(v)});
+
+function cvRecMd(k,t,rk,ar){var base=CAT[k],L=function(en,a){return ar?a:en};var md='## '+L('More books like “'+t+'”','كتب تشبه «'+chART(k,t)+'»')+'\n'+L('Picked from the library to match what you asked.','اخترتها من المكتبة لتناسب ما طلبت.')+'\n\n### '+L('Why these fit','لماذا تناسبك')+'\n';
+  md+=rk.slice(0,3).map(function(x){var b=CAT[x],sh=(b.tags||[]).filter(function(g){return base&&base.tags.indexOf(g)>-1}).slice(0,2).map(chTAG);return '- **'+(ar?chART(x,b.t):b.t)+'**: '+(sh.length?L('shares ','يشترك معه في ')+sh.join(L(' and ',' و')):(b.tags||[]).slice(0,2).map(chTAG).join(' · '))}).join('\n');return md}
+function cvLibMd(k,rk,ar){var b=CAT[k],L=function(en,a){return ar?a:en};var md='## '+L('Where to start','من أين تبدأ')+'\n**'+L('First pick','اختياري الأول')+':** '+(ar?'«'+chART(k,b.t)+'»':'“'+b.t+'” by '+chAUT(b.a))+'\n\n'+chARB(k,b.b);
+  var o=rk.filter(function(x){return x!==k}).slice(0,3);if(o.length)md+='\n\n### '+L('Also worth a look','يستحق نظرة أيضًا')+'\n'+o.map(function(x){var c=CAT[x];return '- **'+(ar?chART(x,c.t):c.t)+'**: '+(c.tags||[]).slice(0,2).map(chTAG).join(' · ')}).join('\n');return md}
+function cvBookMd(k,t,ar){var b=CAT[k],L=function(en,a){return ar?a:en},pre=ar?'حدّثني عن ':'Tell me about ',ch=(CHR[k]||[]).filter(function(x){return CHF[x[0]]}).slice(0,3);
+  var md='## '+(ar?'عن «'+chART(k,t)+'»':'About “'+t+'”')+'\n'+chARB(k,b.b)+'\n\n### '+L('Ask me about','اسألني عن')+'\n';
+  md+=(ch.length?'- **'+L('Characters','الشخصيات')+':** '+ch.map(function(x){var n=chNm(x[0]);return '['+n+'](act:ask:'+encodeURIComponent(pre+n)+')'}).join(L(', ','، '))+'\n':'')+'- **'+L('Scenes and places','المشاهد والأماكن')+'**\n- **'+L('Themes and ideas','الأفكار والموضوعات')+'**\n\n'+cvKeep(k);return md}
+
 function cvBot(text,chips,card,done){var _first=!cvThread.querySelector('.cv-msg:not(.typing)');clearTimeout(cvTi);var t=cvThread.querySelector('.typing');if(t)t.remove();var b=document.createElement('div');b.className='cv-msg a';
   b.innerHTML='<span class="bav" aria-hidden="true"><img class="bav-em" src="img/emblem-soft.png" alt=""></span><div class="abody"><div class="bub glass"><p dir="auto"></p></div></div>';
   cvThread.appendChild(b);var p=b.querySelector('p'),bub=b.querySelector('.bub'),body=b.querySelector('.abody'),w=text.split(' '),i=0;
-  function extras(){if(card&&card.rls){card.rls.forEach(function(g){cvRecList(g,bub)})}else if(card&&card.rl){cvRecList(card.rl,bub)}else if(card&&card.grid){var g=document.createElement('div');g.className='cv-bgrid';bub.classList.add('wide');g.innerHTML=card.grid.map(function(k){var b=CAT[k],on=!!FAV[k];return '<div class="cbk" data-k="'+k+'" role="button" tabindex="0"><img alt="" src="img/b-'+k+'.jpg"><span class="cbk-t"><b dir="auto">'+cvEsc(chART(k,b.t))+'</b><small dir="auto">'+cvEsc(chAUT(b.a))+'</small><i class="cbk-g"><em dir="auto">'+cvEsc((b.tags||[]).slice(0,2).map(chTAG).join(' · '))+'</em><span class="cbk-ar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></i></span><button type="button" class="cbk-h'+(on?' on':'')+'" data-k="'+k+'" aria-pressed="'+on+'" aria-label="'+(document.documentElement.dir==='rtl'?'أضف إلى المفضلة':'Add to favorites')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.350l-1.450-1.320C5.400 15.360 2 12.280 2 8.500 2 5.420 4.420 3 7.500 3c1.740 0 3.410.81 4.500 2.090C13.090 3.810 14.760 3 16.500 3 19.580 3 22 5.420 22 8.500c0 3.780-3.400 6.860-8.550 11.540z"/></svg></button></div>'}).join('');bub.appendChild(g);cbkSide(g)}else if(card){var c=document.createElement('div');c.className='cv-card';c.innerHTML='<div class="cc-img"><img src="img/'+card.img+'.jpg" alt=""><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span></div><div class="cc-t" dir="auto"><h4>'+cvEsc(card.t)+'</h4><p>'+cvEsc(card.s)+'</p><button type="button" class="cc-btn">'+cvEsc(card.b)+' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>';bub.appendChild(c);var isCh=/^p-/.test(card.img||'')||/^(talk to|تحدث)/i.test(card.b||'');var go=function(){if(isCh&&window.bayanTalkTo)bayanTalkTo(card.t);else say('This part of the universe is coming next')};c.querySelector('.cc-btn').addEventListener('click',go);if(isCh){c.style.cursor='pointer';c.querySelector('.cc-img').addEventListener('click',go)}}
+  function extras(){if(card&&card.rls){card.rls.forEach(function(g){cvRecList(g,bub)})}else if(card&&card.rl){cvRecList(card.rl,bub)}else if(card&&card.grid){var g=document.createElement('div');g.className='cv-bgrid';bub.classList.add('wide');g.innerHTML=card.grid.map(function(k){var b=CAT[k],on=!!FAV[k];return '<div class="cbk" data-k="'+k+'" role="button" tabindex="0"><img alt="" src="img/b-'+k+'.jpg"><span class="cbk-t"><b dir="auto">'+cvEsc(chART(k,b.t))+'</b><small dir="auto">'+cvEsc(chAUT(b.a))+'</small><i class="cbk-g"><em dir="auto">'+cvEsc((b.tags||[]).slice(0,2).map(chTAG).join(' · '))+'</em><span class="cbk-ar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></i></span><button type="button" class="cbk-h'+(on?' on':'')+'" data-k="'+k+'" aria-pressed="'+on+'" aria-label="'+(document.documentElement.dir==='rtl'?'أضف إلى المفضلة':'Add to favorites')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.350l-1.450-1.320C5.400 15.360 2 12.280 2 8.500 2 5.420 4.420 3 7.500 3c1.740 0 3.410.81 4.500 2.090C13.090 3.810 14.760 3 16.500 3 19.580 3 22 5.420 22 8.500c0 3.780-3.400 6.860-8.550 11.540z"/></svg></button></div>'}).join('');bub.appendChild(g);cbkSide(g)}else if(card&&!card.chr){var c=document.createElement('div');c.className='cv-card';c.innerHTML='<div class="cc-img"><img src="img/'+card.img+'.jpg" alt=""><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span></div><div class="cc-t" dir="auto"><h4>'+cvEsc(card.t)+'</h4><p>'+cvEsc(card.s)+'</p><button type="button" class="cc-btn">'+cvEsc(card.b)+' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>';bub.appendChild(c);var isCh=/^p-/.test(card.img||'')||/^(talk to|تحدث)/i.test(card.b||'');var go=function(){if(isCh&&window.bayanTalkTo)bayanTalkTo(card.t);else say('This part of the universe is coming next')};c.querySelector('.cc-btn').addEventListener('click',go);if(isCh){c.style.cursor='pointer';c.querySelector('.cc-img').addEventListener('click',go)}}
     if(cvCtx&&cvCtx.k){var SL=(document.documentElement.dir==='rtl')?'لخّص هذا الكتاب':'Summarize this book';chips=(chips||[]).filter(function(x){return !SUMRX.test(x)});chips.unshift(SL)}
     if(chips&&chips.length){var r=document.getElementById('cvSugg');r.innerHTML='';chips.forEach(function(x,n){var c=document.createElement('button');c.type='button';c.className='cv-chip';c.textContent=x;c.dir='auto';c.style.setProperty('--n',n);c.addEventListener('click',function(){cvSend(x)});r.appendChild(c)});var hd=cvHold||(_first?3000:0);cvHold=0;if(hd){r.classList.add('hold');setTimeout(function(){r.classList.remove('hold')},hd)}}
-    var mt=document.createElement('div');mt.className='mtools';var cb=cvToolBtn('copy','Copy reply');mt.appendChild(cb);cb.addEventListener('click',function(){cvCopy(cb,text)});body.appendChild(mt);cvRate(body,text,true);
+    var mt=document.createElement('div');mt.className='mtools';var cb=cvToolBtn('copy','Copy reply');mt.appendChild(cb);cb.addEventListener('click',function(){cvCopy(cb,cvMdPlain(text))});body.appendChild(mt);cvRate(body,cvMdPlain(text),true);
     cvBottom();cvBusy=false;if(done)done()}
+  if(cvMdIs(text)){cvMdRun(p,text,card,bub,extras);return}
   if(rm){p.textContent=text;extras();return}
   (function step(){i=Math.min(w.length,i+2);p.textContent=w.slice(0,i).join(' ');cvBottom();if(i<w.length)cvLater(step,34);else extras()})()}
 function cvRecs(k,low){var toks=low.split(/[^\wء-ي]+/).filter(function(x){return x.length>2&&!STOP[x]}),base=k&&CAT[k];return Object.keys(CAT).filter(function(x){return x!==k}).map(function(x){var b=CAT[x],s=0;if(base){b.tags.forEach(function(g){if(base.tags.indexOf(g)>-1)s+=2});if(b.l===base.l)s+=1}toks.forEach(function(w){if(b.tags.join(' ').toLowerCase().indexOf(w)>-1)s+=8;if((b.t+' '+b.a+' '+b.b).toLowerCase().indexOf(w)>-1)s+=10});return [x,s]}).sort(function(a,b){return b[1]-a[1]}).slice(0,4).map(function(x){return x[0]})}
@@ -6350,15 +6584,15 @@ var CBSP='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="cu
 function cbkSide(g){var ar=document.documentElement.dir==='rtl';[].forEach.call(g.querySelectorAll('.cbk'),function(c){if(c.querySelector('.cbk-side'))return;var sd=document.createElement('span');sd.className='cbk-side';var h=c.querySelector('.cbk-h');if(h)sd.appendChild(h);var b=document.createElement('button');b.type='button';b.className='cbk-sum';b.dataset.k=c.dataset.k;b.innerHTML=CBSP+'<span>'+(ar?'لخّص':'Summarize')+'</span>';b.setAttribute('aria-label',(ar?'لخّص «':'Summarize “')+(window.chART?chART(c.dataset.k,CAT[c.dataset.k].t):CAT[c.dataset.k].t)+(ar?'»':'”'));sd.appendChild(b);c.appendChild(sd)})}
 function cbkSummarize(card){var ar=document.documentElement.dir==='rtl',q=ar?'لخّص هذا الكتاب':'Summarize this book',n=0;card.click();(function w(){if(++n>60)return;if(typeof cvBusy!=='undefined'&&cvBusy||document.querySelector('#cvThread .typing')){setTimeout(w,200);return}setTimeout(function(){cvSend(q)},250)})()}
 function cvSumCard(k,host){var b=CAT[k],ar=isAr(b.t)||document.documentElement.dir==='rtl',x=document.createElement('div');x.className='cv-sum';x.innerHTML='<img alt="" src="img/b-'+k+'.jpg"><div class="cs-b"><b dir="auto"></b><p dir="auto" class="cs-p"></p><button type="button" class="cs-m"></button></div>';x.querySelector('b').textContent=ar?'ملخص «'+chART(k,b.t)+'»':b.t+' — Summary';var hd=document.createElement('div');hd.className='cs-hd';var tb=x.querySelector('.cs-b>b');tb.parentNode.insertBefore(hd,tb);hd.appendChild(tb);var ad=document.createElement('button');ad.type='button';ad.className='cs-add';ad.dataset.k=k;hd.appendChild(ad);csAddPaint(ad,ar);ad.addEventListener('click',function(){var on=bayanHasSummary(k);if(on)bayanRemoveSummary(k);else bayanAddSummary(k);[].forEach.call(document.querySelectorAll('.cs-add[data-k="'+k+'"]'),function(z){csAddPaint(z,ar)});ad.classList.remove('pp');void ad.offsetWidth;ad.classList.add('pp');say(on?(ar?'أُزيل الملخص من مكتبتك':'Summary removed from your library'):(ar?'أُضيف الملخص إلى مكتبتك':'Summary added to your library'))});x.querySelector('p').textContent=cvSummary(k);var m=x.querySelector('.cs-m'),p=x.querySelector('p');m.textContent=ar?'عرض المزيد':'View more';var lb=document.createElement('button');lb.type='button';lb.className='cs-l';lb.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span></span>';lb.querySelector('span').textContent=ar?'استمع':'Listen';lb.addEventListener('click',function(){if(window.bayanListen)bayanListen.open(k)});var rw=document.createElement('div');rw.className='cs-row';m.parentNode.insertBefore(rw,m);rw.appendChild(m);rw.appendChild(lb);m.addEventListener('click',function(){var o=p.classList.toggle('open');m.textContent=o?(ar?'عرض أقل':'View less'):(ar?'عرض المزيد':'View more')});host.appendChild(x)}
-function cvAnswer(t){var c=cvCtx,d=c.d,low=t.toLowerCase(),qa=d.qa||[];if(window.chAbout&&c&&c.k&&CHR[c.k]){var _ql=String(t||'');var _hit=CHR[c.k].filter(function(x){return chIsReal(x[0])&&_ql.indexOf(x[0])>-1})[0];if(_hit)return {t:chAbout(_hit[0]),c:CHR[c.k].filter(function(x){return x[0]!==_hit[0]}).map(function(x){return (document.documentElement.dir==='rtl'?'حدّثني عن ':'Tell me about ')+x[0]}).slice(0,2)}}if(cf&&!c.k){var fr=cfStep(t);if(fr)return fr}
+function cvAnswer(t){var c=cvCtx,d=c.d,low=t.toLowerCase(),qa=d.qa||[];var _ch=chAnswer(t,c);if(_ch)return _ch;if(window.chAbout&&c&&c.k&&CHR[c.k]){var _ql=String(t||'');var _hit=CHR[c.k].filter(function(x){return chIsReal(x[0])&&_ql.indexOf(x[0])>-1})[0];if(_hit)return {t:chAbout(_hit[0]),c:CHR[c.k].filter(function(x){return x[0]!==_hit[0]}).map(function(x){return (document.documentElement.dir==='rtl'?'حدّثني عن ':'Tell me about ')+x[0]}).slice(0,2)}}if(cf&&!c.k){var fr=cfStep(t);if(fr)return fr}
   if(!SUMRX.test(t)){var rm_=rlMulti(t);if(rm_)return rm_}
   if(c.k&&CAT[c.k]&&SUMRX.test(t)){var ar0=isAr(c.t)||document.documentElement.dir==='rtl';return {t:ar0?'إليك ملخص «'+chART(c.k,c.t)+'».':'Here’s a summary of “'+c.t+'”.',c:d.chips||[],sum:c.k}}
-  if(c.k&&RECRX.test(t)&&!/^(talk to|تحدث مع)/i.test(t)){var rk=cvRecs(c.k,low);return {t:(document.documentElement.dir==='rtl'?'إليك كتبًا من المكتبة تناسب ما طلبت، وتكمل حديثنا عن «'+chART(c.k,c.t)+'».':'Here are books from the library that fit what you asked, alongside “⁨'+c.t+'⁩”.'),c:d.chips||[],card:{grid:rk}}}
-  for(var i=0;i<qa.length;i++){if(qa[i][0].test(low)||qa[i][0].test(t)){if(spoilerFree&&SPW.test(qa[i][1]))return {t:(isAr(c.t)||document.documentElement.dir==='rtl'?'هذا الجواب يكشف أحداثاً من القصة، لذلك أبقيه مخفياً. اسألني عن الشخصيات أو المكان أو الأفكار.':'That answer gives away part of the story, so I’m keeping it hidden. Ask me about the characters, the setting or the themes instead.'),c:d.chips||[],sp:1};return {t:qa[i][1],c:qa[i][2]||[],card:qa[i][3]}}}
+  if(c.k&&RECRX.test(t)&&!/^(talk to|تحدث مع)/i.test(t)){var rk=cvRecs(c.k,low);return {t:cvRecMd(c.k,c.t,rk,document.documentElement.dir==='rtl'),c:d.chips||[],card:{grid:rk}}}
+  for(var i=0;i<qa.length;i++){if(qa[i][0].test(low)||qa[i][0].test(t)){if(spoilerFree&&SPW.test(qa[i][1]))return {t:(isAr(c.t)||document.documentElement.dir==='rtl'?'هذا الجواب يكشف أحداثاً من القصة، لذلك أبقيه مخفياً. اسألني عن الشخصيات أو المكان أو الأفكار.':'That answer gives away part of the story, so I’m keeping it hidden. Ask me about the characters, the setting or the themes instead.'),c:d.chips||[],sp:1};return cvQA(t,qa[i],c)}}
   if(!c.k&&RECRX.test(t)){var rl_=rlPick(low);if(rl_)return rl_}
   if(!c.k){var toks=low.split(/[^\wء-ي]+/).filter(function(x){return x.length>2&&!STOP[x]}),sc=Object.keys(CAT).map(function(k){var b=CAT[k],s=0;toks.forEach(function(x){if(b.tags.join(' ').indexOf(x)>-1)s+=2;if((b.t+' '+b.a).toLowerCase().indexOf(x)>-1)s+=3});return [k,s]}).sort(function(a,b){return b[1]-a[1]});
-    var k=sc[0][1]>0?sc[0][0]:'coffee',b=CAT[k];var rk=[k].concat(cvRecs(k,low).filter(function(x){return x!==k})).slice(0,4);if(document.documentElement.dir==='rtl')return {t:'إليك بعض الكتب التي أقترح أن تبدأ بها. اختياري الأول: «'+chART(k,b.t)+'». '+chARB(k,b.b),c:['حدّثني عن «'+chART(k,b.t)+'»','اقترح كتابًا أقصر'],card:{grid:rk}};return {t:'Here are a few books I’d start with. First pick: “⁨'+b.t+'⁩” by '+chAUT(b.a)+'. '+chARB(k,b.b),c:['Ask about '+b.t,'Show me something shorter'],card:{grid:rk}}}
-  var b=CAT[c.k];return {t:(document.documentElement.dir==='rtl'?chARB(c.k,b.b)+' اسألني عن شخصية أو مشهد أو فكرة وسأتعمّق أكثر.':chARB(c.k,b.b)+' Ask me about a character, a scene or a theme and I’ll go deeper.'),c:d.chips||[]}}
+    var k=sc[0][1]>0?sc[0][0]:'coffee',b=CAT[k];var rk=[k].concat(cvRecs(k,low).filter(function(x){return x!==k})).slice(0,4);if(document.documentElement.dir==='rtl')return {t:cvLibMd(k,rk,true),c:['حدّثني عن «'+chART(k,b.t)+'»','اقترح كتابًا أقصر'],card:{grid:rk}};return {t:cvLibMd(k,rk,false),c:['Ask about '+b.t,'Show me something shorter'],card:{grid:rk}}}
+  var b=CAT[c.k];return {t:cvBookMd(c.k,c.t,document.documentElement.dir==='rtl'),c:d.chips||[]}}
 window.__cvSend=function(t){cvSend(t)};window.__cvCtx=function(){return cvCtx};
 function cvSend(t,first,regen){t=(t||'').trim();if(!t||cvBusy)return null;cvBusy=true;
   document.getElementById('cvSugg').innerHTML='';
@@ -8494,4 +8728,60 @@ W.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;if(e.key==='
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){var it=[].slice.call(box.querySelectorAll('.rxl-i'));var i=it.indexOf(D.activeElement);if(i<0&&!it.length)return;e.preventDefault();i=i<0?0:Math.max(0,Math.min(it.length-1,i+(e.key==='ArrowDown'?1:-1)));it[i].focus()}},true);
 })();
 </script>
+<style>/* chat1: formatted answers + character cards */
+.cv-md{font-size:15px;line-height:1.6}
+.cv-md h3{margin:2px 0 8px;font:500 21px/1.2 var(--display);letter-spacing:0;text-transform:none}
+.cv-md h4{margin:16px 0 6px;font:700 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#EFC983}
+.cv-md h5{margin:12px 0 4px;font:600 14px var(--sans)}
+.cv-msg .cv-md p{margin:0 0 8px}
+.cv-msg .cv-md .cv-mdb:last-child>p:last-child{margin-bottom:0}
+.cv-md ul,.cv-md ol{margin:4px 0 10px;padding-inline-start:20px}
+.cv-md li{margin:4px 0}
+.cv-md li::marker{color:#EFC983}
+.cv-md strong{font-weight:650}
+.cv-md .cv-mdb>:last-child{margin-bottom:0}
+.cv-md .cv-mdb{animation:cvMdIn .35s ease both}
+@keyframes cvMdIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.cv-ln{color:#EFC983;text-decoration:underline;text-decoration-color:rgba(239,201,131,.45);text-underline-offset:3px;font-weight:600}
+.cv-ln:hover{text-decoration-color:currentColor}
+.cv-ln:focus-visible{outline:2px solid #EFC983;outline-offset:2px;border-radius:3px}
+html[data-bayan="light"] .cv-md h4,html[data-bayan="light"] .cv-md li::marker{color:#8A5A12}
+html[data-bayan="light"] .cv-ln{color:#1E294B;text-decoration-color:rgba(30,41,75,.4)}
+.chc{margin:0 0 16px;padding:16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+html[data-bayan="light"] .chc{background:rgba(255,255,255,.6);border-color:rgba(20,24,40,.1)}
+.chc-top{display:flex;align-items:center;gap:14px}
+.chc-ph{position:relative;flex:none;width:76px;height:76px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#3A2F1E,#1A1D2B);display:grid;place-items:center}
+.chc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.chc-in{font:500 26px var(--display);color:#EFC983}
+.chc-ph.ok .chc-in{visibility:hidden}
+.chc-id{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.chc-kind{font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.chc-id h4{margin:0;font:500 22px/1.15 var(--display);text-transform:none}
+.chc-job{display:inline-flex;padding:3px 10px;border-radius:999px;font:600 12px var(--sans);color:#EFC983;background:rgba(239,201,131,.12);border:1px solid rgba(239,201,131,.3)}
+html[data-bayan="light"] .chc-job{color:#7A4E0E;background:rgba(176,120,30,.1);border-color:rgba(176,120,30,.3)}
+.chc-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 12px}
+.chc-facts div{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05)}
+html[data-bayan="light"] .chc-facts div{background:rgba(20,24,40,.05)}
+.chc-facts dt{font:700 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.chc-facts dd{margin:2px 0 0;font:600 13px/1.35 var(--sans)}
+.chc-bio{margin:0;font-size:14px;line-height:1.55;opacity:.85}
+.chc-full{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.6}
+html[data-bayan="light"] .chc-full{border-color:rgba(20,24,40,.1)}
+.cv-msg .chc .chc-full p{margin:0 0 10px}
+.cv-msg .chc .chc-full p:last-child{margin:0}
+.chc .chc-in{color:#EFC983}
+html[data-bayan="light"] .chc-ph{background:linear-gradient(135deg,#F3E6CC,#E4D3B0)}
+html[data-bayan="light"] .chc .chc-in{color:#6B4610}
+.chc-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chc-more,.chc-talk{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer;border:1px solid rgba(239,201,131,.5);background:rgba(235,193,122,.1);color:#EFC983}
+.chc-talk{background:none;border-color:rgba(255,255,255,.2);color:inherit}
+.chc-more:hover{background:rgba(235,193,122,.2)}
+.chc-more svg{transition:transform .2s}
+.chc.open .chc-more svg{transform:rotate(180deg)}
+.chc-more:focus-visible,.chc-talk:focus-visible{outline:2px solid #EFC983;outline-offset:2px}
+html[data-bayan="light"] .chc-more{color:#1E294B;border-color:rgba(30,41,75,.45);background:rgba(30,41,75,.06)}
+html[data-bayan="light"] .chc-talk{border-color:rgba(20,24,40,.2)}
+@media (max-width:520px){.chc-facts{grid-template-columns:1fr 1fr}.chc-facts div:last-child{grid-column:1/-1}.chc-ph{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.cv-md .cv-mdb{animation:none}}
+</style>
 </body></html>
