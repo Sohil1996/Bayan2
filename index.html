@@ -6434,7 +6434,7 @@ function chCardEl(key,k){var e=CHF[key],ar=chAr(),L=function(en,a){return ar?a:e
   var facts=chFacts(key).map(function(r){return '<div><dt>'+cvEsc(r[0])+'</dt><dd>'+cvEsc(r[1])+'</dd></div>'}).join('');
   var canTalk=e.k!=='real'&&cvCtx&&cvCtx.k===e.bk&&window.bayanTalkTo;
   var kind=e.k==='real'?L('Real person','شخصية حقيقية'):(e.k==='myth'?L('Mythology','أسطورة'):L('Character','شخصية'));
-  c.innerHTML='<div class="chc-top"><div class="chc-ph">'+(e.img?'<img src="img/'+e.img+'.jpg" alt="">':'')+'<span class="chc-in" aria-hidden="true">'+cvEsc(chInit(nm))+'</span></div><div class="chc-id"><span class="chc-kind">'+cvEsc(kind)+'</span><h4>'+cvEsc(nm)+'</h4><span class="chc-job">'+cvEsc(e.r[ar?1:0])+'</span></div></div>'+
+  c.innerHTML='<div class="chc-top"><div class="chc-ph">'+(e.img?'<img src="img/'+e.img+'.jpg" alt="">':'')+'<span class="chc-in" aria-hidden="true">'+cvEsc(chInit(nm))+'</span></div><div class="chc-id"><h4>'+cvEsc(nm)+'</h4><span class="chc-job">'+cvEsc(e.r[ar?1:0])+'</span>'+(e.k==='real'?'<span class="chc-kind">'+cvEsc(kind)+'</span>':'')+'</div></div>'+
     '<dl class="chc-facts">'+facts+'</dl><p class="chc-bio">'+cvEsc(e.s[ar?1:0])+'</p><div class="chc-full" id="'+fid+'" hidden>'+full+'</div>'+
     '<div class="chc-act"><button type="button" class="chc-more" aria-expanded="false" aria-controls="'+fid+'"><span>'+L('See full bio','اقرأ السيرة كاملة')+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
     (canTalk?'<button type="button" class="chc-talk">'+cvEsc(L('Talk to ','تحدّث مع ')+nm)+'</button>':'')+'</div>';
@@ -6450,9 +6450,9 @@ function chAnswer(t,c){var k=c&&c.k&&CHR[c.k]?c.k:null,key=chFind(t,k);if(!key)r
   var ar=chAr(),L=function(en,a){return ar?a:en},bk=e.bk,bt=chBookT(bk),row=(CHR[bk]||[]).filter(function(x){return x[0]===key})[0],lead='';
   if(c&&c.d&&c.d.qa&&c.k===bk){var names=[key,e.ar,e.en].concat(e.al||[]).filter(Boolean).map(function(x){return String(x).toLowerCase()});c.d.qa.some(function(q){if(names.some(function(n){return q[0].test(n)})&&!(spoilerFree&&SPW.test(q[1]))){lead=q[1];return true}})}
   if(!lead&&e.k==='real'&&ar&&window.chAbout&&chAbout(key))lead=chAbout(key);
-  if(!lead)lead=L(nm+' is one of the people at the heart of “'+bt+'”. Here’s a quick look at who they are, and where to go next.',nm+' من الشخصيات الحاضرة في «'+bt+'». إليك لمحة سريعة عنها، وإلى أين تتابع.');
+  if(!lead)lead=L(nm+' is one of the people at the heart of “'+bt+'”. Open the full bio above for more, or ask me about their part in the story.',nm+' من الشخصيات الحاضرة في «'+bt+'». افتح السيرة الكاملة أعلاه للمزيد، أو اسألني عن دورها في الكتاب.');
   var kind=e.k==='real'?L('Real person','شخصية حقيقية'):(e.k==='myth'?L('Figure from Greek mythology','شخصية من الأساطير الإغريقية'):(e.k==='book'?L('Figure in the book','شخصية في الكتاب'):L('Fictional character','شخصية خيالية')));
-  var md='## '+L('Meet ','تعرّف على ')+nm+'\n'+lead+'\n\n### '+L('At a glance','في لمحة')+'\n- **'+L('Role','الدور')+':** '+e.r[ar?1:0]+(row&&row[1]&&row[1].toLowerCase().indexOf(e.r[ar?1:0].toLowerCase())<0&&e.r[ar?1:0].toLowerCase().indexOf(row[1].toLowerCase())<0&&!/من شخصيات الكتاب|مؤلف الكتاب/.test(row[1])&&(/[\u0600-\u06FF]/.test(row[1])===ar)?' · '+row[1]:'')+'\n- **'+L('Type','النوع')+':** '+kind+'\n- **'+L('Appears in','يظهر في')+':** '+(ar?'«'+bt+'»':'“'+bt+'”');return {t:md,c:chOthers(key,bk),card:{chr:key,k:bk}}}
+  var md='## '+L('Meet ','تعرّف على ')+nm+'\n'+lead;return {t:md,c:chOthers(key,bk),card:{chr:key,k:bk}}}
 function chKeyFor(t){var key=null;Object.keys(CHF).some(function(x){var e=CHF[x];if([x,e.ar,e.en].indexOf(t)>-1){key=x;return true}});return key}
 function cvTopic(t,fb){var s=String(t||'').trim().replace(/[?؟.!]+$/,'').replace(/^(please\s+)?(tell me about|tell me|explore|discover|meet|show me|what about|explain|اشرح لي|اشرح|حدّثني عن|حدثني عن|أخبرني عن|استكشف|اكتشف|تعرّف على|تعرف على)\s+/i,'');if(!s)return fb;var w=s.split(/\s+/);if(w.length>9)s=w.slice(0,9).join(' ')+'…';return s.charAt(0).toUpperCase()+s.slice(1)}
 function cvSplit(x){return String(x).split(/(?<=[.!?؟])\s+(?=\S)/).filter(Boolean)}
@@ -8835,5 +8835,32 @@ html[lang="ar"] body #chat .cv-msg,html[lang="ar"] body #chat .cv-msg *:not(svg)
 html[lang="ar"] #chat .cv-msg .cv-md,html[lang="ar"] #chat .cv-msg .chc-bio,html[lang="ar"] #chat .cv-msg .chc-full,html[lang="ar"] #chat .cv-sum.cs-fmt .cs-p{line-height:1.85}
 html[lang="ar"] #chat .cv-msg .cv-md h3{font-size:21px;font-weight:700}
 html[lang="ar"] #chat .cv-msg .cv-md h4,html[lang="ar"] #chat .cv-sum.cs-fmt .cs-p h4{font-size:18px;font-weight:700}
+</style>
+<style>/* chat4: minimal character card */
+#chat .chc{position:relative;margin:0 0 18px;padding:20px 22px 6px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);box-shadow:none}
+html[data-bayan="light"] #chat .chc{background:rgba(255,255,255,.55);border-color:rgba(20,24,40,.09)}
+#chat .chc-top{gap:16px;align-items:center}
+#chat .chc-ph{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.08)}
+html[data-bayan="light"] #chat .chc-ph{background:rgba(20,24,40,.07)}
+#chat .chc-in{font:600 20px var(--sans);color:inherit!important;opacity:.7}
+#chat .chc-id{gap:2px}
+#chat .chc-id h4{margin:0;font:600 19px/1.3 var(--sans);letter-spacing:-.01em}
+#chat .chc-job{display:block;padding:0;border:0!important;background:none!important;border-radius:0;font:400 14.5px/1.4 var(--sans);color:inherit!important;opacity:.78}
+#chat .chc-kind{font:400 13px/1.4 var(--sans);opacity:.6}
+#chat .chc-facts{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+html[data-bayan="light"] #chat .chc-facts{border-color:rgba(20,24,40,.08)}
+#chat .chc-facts div{flex:1 1 0;min-width:0;padding:0 14px;background:none!important;border-radius:0;border-inline-start:1px solid rgba(255,255,255,.08)}
+html[data-bayan="light"] #chat .chc-facts div{border-color:rgba(20,24,40,.08)}
+#chat .chc-facts div:first-child{padding-inline-start:0;border:0}
+#chat .chc-facts dt{font:400 12.5px/1.4 var(--sans);opacity:.6}
+#chat .chc-facts dd{margin:3px 0 0;font:500 14.5px/1.4 var(--sans)}
+#chat .chc-bio{margin:0;font:400 15.5px/1.7 var(--sans);opacity:.92}
+#chat .chc-full{margin-top:12px;padding-top:0;border:0}
+#chat .chc-act{gap:4px;margin:10px -10px 0;padding:6px 0 8px}
+#chat .chc-more,#chat .chc-talk{height:34px;padding:0 10px;border:0!important;background:none!important;border-radius:8px;font:500 14px var(--sans);color:inherit!important;opacity:.85}
+#chat .chc-more:hover,#chat .chc-talk:hover{opacity:1;background:rgba(255,255,255,.07)!important}
+html[data-bayan="light"] #chat .chc-more:hover,html[data-bayan="light"] #chat .chc-talk:hover{background:rgba(20,24,40,.06)!important}
+#chat .chc-talk::before{content:"";width:1px;height:14px;margin-inline-end:14px;margin-inline-start:-6px;background:currentColor;opacity:.25}
+@media (max-width:520px){#chat .chc{padding:16px 16px 4px}#chat .chc-facts{flex-direction:column;gap:10px}#chat .chc-facts div{padding:0;border:0}#chat .chc-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#chat .chc-facts dd{margin:0;text-align:end}#chat .chc-ph{width:56px;height:56px}}
 </style>
 </body></html>
