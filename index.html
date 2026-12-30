@@ -8837,8 +8837,8 @@ html[lang="ar"] #chat .cv-msg .cv-md h3{font-size:21px;font-weight:700}
 html[lang="ar"] #chat .cv-msg .cv-md h4,html[lang="ar"] #chat .cv-sum.cs-fmt .cs-p h4{font-size:18px;font-weight:700}
 </style>
 <style>/* chat4: minimal character card */
-#chat .chc{position:relative;margin:0 0 18px;padding:20px 22px 6px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);box-shadow:none}
-html[data-bayan="light"] #chat .chc{background:rgba(255,255,255,.55);border-color:rgba(20,24,40,.09)}
+#chat .chc:not(.chc-sep){position:relative;margin:0 0 18px;padding:20px 22px 6px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);box-shadow:none}
+html[data-bayan="light"] #chat .chc:not(.chc-sep){background:rgba(255,255,255,.55);border-color:rgba(20,24,40,.09)}
 #chat .chc-top{gap:16px;align-items:center}
 #chat .chc-ph{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.08)}
 html[data-bayan="light"] #chat .chc-ph{background:rgba(20,24,40,.07)}
@@ -8868,7 +8868,10 @@ html[data-bayan="light"] #chat .chc-more:hover,html[data-bayan="light"] #chat .c
 #chat .chc .chc-tk{margin-top:0}
 </style>
 <style>/* chat6: character card is its own bubble */
-#chat .cv-msg.a .chc.chc-sep{margin:0 0 10px;padding:20px 22px 8px;max-width:min(640px,100%);border-radius:22px}
+#chat .cv-msg.a .chc.chc-sep{margin:0 0 10px;padding:18px 22px 8px}
 #chat .cv-msg.a .chc.chc-sep+.bub{margin-top:0}
+</style>
+<style>/* chat7: card and text bubble share the same glass, corners and width */
+#chat .cv-msg.a .abody:has(>.chc-sep)>.bub{width:min(720px,100%);max-width:100%;box-sizing:border-box}
 </style>
 </body></html>
